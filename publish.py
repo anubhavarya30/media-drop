@@ -22,9 +22,8 @@ ROOT = pathlib.Path(__file__).parent
 SECRETS = {k: v for k, v in os.environ.items() if k.startswith("IG_TOKEN_") and v}
 # Accounts (Graph API v25.0, graph.facebook.com):
 #   top1   -> @thetop1percent.ai  17841480617597069  (Meta app "Content Scheduler")      secret IG_TOKEN_TOP1
-#   baddie -> @baddierender       17841409513574808  (Meta app "Baddie Render Stats")    secret IG_TOKEN_BADDIE
 # Optional post.json "ai_label": true/false sets Instagram's AI info label (is_ai_generated).
-# Default: on for every baddie post and every reel. Media rules: JPEG images (auto-converted), MP4 H.264/AAC,
+# Default: on for every reel (our reels use an AI voice). Media rules: JPEG images (auto-converted), MP4 H.264/AAC,
 # carousels 2-10 items cropped to the first item's shape, 50 posts per 24 h (we stop at 45).
 MIN_GAP_MIN = 8  # never two posts on one account closer than this
 
@@ -188,10 +187,10 @@ def video_container(host, ig, token, path, minutes=10, **extra):
 
 
 def wants_ai_label(post):
-    """Instagram's AI info label (is_ai_generated=true). Default: every @baddierender post (all AI made) and every reel (AI voice)."""
+    """Instagram's AI info label (is_ai_generated=true). Default: on for reels (AI voice), off otherwise."""
     if "ai_label" in post:
         return bool(post["ai_label"])
-    return post.get("account") == "baddie" or post.get("type") == "REEL"
+    return post.get("type") == "REEL"
 
 
 def with_ai_fallback(fn, ai, extra):

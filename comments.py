@@ -11,7 +11,7 @@ import requests
 API = "v25.0"
 ROOT = pathlib.Path(__file__).parent
 HOST = "https://graph.facebook.com"
-IG_IDS = {"top1": "17841480617597069", "baddie": "17841409513574808"}
+IG_IDS = {"top1": "17841480617597069"}
 SYNC_MIN = 55
 MAX_REPLIES_PER_RUN = 6
 
