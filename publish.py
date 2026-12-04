@@ -84,7 +84,7 @@ def _uguu(path):
     return r.json()["files"][0]["url"]
 
 
-HOSTS = [_catbox, _freeimage, _uguu, _tmpfiles, _litterbox]
+HOSTS = [_freeimage, _tmpfiles, _litterbox, _catbox]
 
 
 def public_urls(path):
