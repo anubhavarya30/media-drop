@@ -236,6 +236,21 @@ def publish(item, post):
     return result
 
 
+def save_progress(name):
+    """Commit + push right after each post so other runs and tasks see it at once (only inside Actions)."""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    import subprocess
+    sh = lambda c: subprocess.run(c, shell=True, cwd=ROOT, capture_output=True, text=True)
+    sh('git config user.name publisher && git config user.email publisher@users.noreply.github.com')
+    sh(f'git add -A && git commit -qm "posted {name}"')
+    for _ in range(3):
+        sh("git pull --rebase -q")
+        if sh("git push -q").returncode == 0:
+            return
+        time.sleep(5)
+
+
 def next_wait():
     """Seconds until the next queued post can go out, if that is within WAIT_MAX_MIN; else None."""
     now = dt.datetime.now(dt.timezone.utc)
@@ -308,6 +323,7 @@ def main_once():
         item.rmdir()
         state[acct] = dt.datetime.now(dt.timezone.utc).isoformat()
         state_p.write_text(json.dumps(state, indent=1))
+        save_progress(item.name)
         done_any = True
         now = dt.datetime.now(dt.timezone.utc)
     if not done_any:
