@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q requests
+      - run: pip install -q requests pillow
       - name: publish
         env:
           IG_TOKEN_TOP1: ${{ secrets.IG_TOKEN_TOP1 }}

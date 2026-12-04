@@ -47,26 +47,55 @@ def resolve(token, ig_hint):
     raise RuntimeError("token not accepted by graph.instagram.com or graph.facebook.com")
 
 
+def _litterbox(path):
+    with open(path, "rb") as f:
+        r = requests.post("https://litterbox.catbox.moe/resources/internals/api.php",
+                          data={"reqtype": "fileupload", "time": "1h"}, files={"fileToUpload": f}, timeout=180)
+    if r.ok and r.text.startswith("https://"):
+        return r.text.strip()
+    raise RuntimeError(f"litterbox {r.status_code} {r.text[:100]}")
+
+
+def _tmpfiles(path):
+    with open(path, "rb") as f:
+        r = requests.post("https://tmpfiles.org/api/v1/upload", files={"file": f}, timeout=180)
+    u = r.json()["data"]["url"]
+    return u.replace("tmpfiles.org/", "tmpfiles.org/dl/", 1).replace("http://", "https://")
+
+
+def _uguu(path):
+    with open(path, "rb") as f:
+        r = requests.post("https://uguu.se/upload", files={"files[]": f}, timeout=180)
+    return r.json()["files"][0]["url"]
+
+
+HOSTS = [_tmpfiles, _uguu, _litterbox]
+
+
+def public_urls(path):
+    """Yield public URLs for a file, one host at a time (Instagram rejects some hosts)."""
+    for h in HOSTS:
+        try:
+            yield h(path)
+        except Exception as e:
+            log("host failed:", h.__name__, str(e)[:150])
+
+
 def temp_url(path):
-    """Upload a file to a short-lived public host so Instagram can fetch it."""
-    errs = []
-    try:
-        with open(path, "rb") as f:
-            r = requests.post("https://litterbox.catbox.moe/resources/internals/api.php",
-                              data={"reqtype": "fileupload", "time": "1h"}, files={"fileToUpload": f}, timeout=180)
-        if r.ok and r.text.startswith("https://"):
-            return r.text.strip()
-        errs.append(f"litterbox {r.status_code} {r.text[:100]}")
-    except Exception as e:
-        errs.append(f"litterbox {e}")
-    try:
-        with open(path, "rb") as f:
-            r = requests.post("https://tmpfiles.org/api/v1/upload", files={"file": f}, timeout=180)
-        u = r.json()["data"]["url"]
-        return u.replace("tmpfiles.org/", "tmpfiles.org/dl/", 1).replace("http://", "https://")
-    except Exception as e:
-        errs.append(f"tmpfiles {e}")
-    raise RuntimeError("temp hosting failed: " + "; ".join(errs))
+    for u in public_urls(path):
+        return u
+    raise RuntimeError("temp hosting failed on every host")
+
+
+def as_jpeg(path):
+    """Instagram's API only takes JPEG images."""
+    path = pathlib.Path(path)
+    if path.suffix.lower() in (".jpg", ".jpeg"):
+        return path
+    from PIL import Image
+    out = path.with_suffix(".jpg")
+    Image.open(path).convert("RGB").save(out, "JPEG", quality=95)
+    return out
 
 
 def g_post(host, path, token, **params):
@@ -97,21 +126,44 @@ def wait_ready(host, cid, token, minutes=10):
     raise RuntimeError(f"container {cid} not ready after {minutes} min")
 
 
-def video_container(host, ig, token, path, **extra):
-    """Try a temp public URL first; fall back to Instagram's resumable upload."""
+def image_container(host, ig, token, path, minutes=3, **extra):
+    """Create an image container, trying each public host until Instagram accepts one."""
+    path = as_jpeg(path)
+    errs = []
+    for url in public_urls(path):
+        try:
+            cid = g_post(host, f"{ig}/media", token, image_url=url, **extra)["id"]
+            wait_ready(host, cid, token, minutes)
+            return cid
+        except Exception as e:
+            errs.append(str(e)[:200]); log("image attempt failed:", str(e)[:200])
+    raise RuntimeError("image failed on every host: " + " | ".join(errs))
+
+
+def video_container(host, ig, token, path, minutes=10, **extra):
+    """Resumable upload straight to Instagram first; public-URL hosts as fallback."""
+    errs = []
     try:
-        url = temp_url(path)
-        return g_post(host, f"{ig}/media", token, video_url=url, **extra)["id"]
+        c = g_post(host, f"{ig}/media", token, upload_type="resumable", **extra)
+        size = os.path.getsize(path)
+        with open(path, "rb") as f:
+            r = requests.post(c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{API}/{c['id']}",
+                              headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)},
+                              data=f, timeout=600)
+        if not r.ok:
+            raise RuntimeError(f"resumable upload {r.status_code} {r.text[:300]}")
+        wait_ready(host, c["id"], token, minutes)
+        return c["id"]
     except Exception as e:
-        log("video_url route failed, trying resumable upload:", e)
-    c = g_post(host, f"{ig}/media", token, upload_type="resumable", **extra)
-    size = os.path.getsize(path)
-    with open(path, "rb") as f:
-        r = requests.post(c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{API}/{c['id']}",
-                          headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)}, data=f, timeout=600)
-    if not r.ok:
-        raise RuntimeError(f"resumable upload {r.status_code} {r.text[:300]}")
-    return c["id"]
+        errs.append(str(e)[:200]); log("resumable route failed:", str(e)[:200])
+    for url in public_urls(path):
+        try:
+            cid = g_post(host, f"{ig}/media", token, video_url=url, **extra)["id"]
+            wait_ready(host, cid, token, minutes)
+            return cid
+        except Exception as e:
+            errs.append(str(e)[:200]); log("video_url attempt failed:", str(e)[:200])
+    raise RuntimeError("video failed on every route: " + " | ".join(errs))
 
 
 def publish(item, post):
@@ -123,24 +175,24 @@ def publish(item, post):
     cap = post.get("caption", "")
     if kind == "REEL":
         extra = {"media_type": "REELS", "caption": cap, "share_to_feed": "true"}
+        cid = None
         if post.get("cover"):
             try:
-                extra["cover_url"] = temp_url(item / post["cover"])
+                extra2 = dict(extra, cover_url=temp_url(as_jpeg(item / post["cover"])))
+                cid = video_container(host, ig, token, files[0], **extra2)
             except Exception as e:
-                log("cover skipped:", e)
-        cid = video_container(host, ig, token, files[0], **extra)
-        wait_ready(host, cid, token)
+                log("with cover failed, retrying without cover:", str(e)[:200])
+        if not cid:
+            cid = video_container(host, ig, token, files[0], **extra)
     elif kind == "IMAGE":
-        cid = g_post(host, f"{ig}/media", token, image_url=temp_url(files[0]), caption=cap)["id"]
-        wait_ready(host, cid, token, 3)
+        cid = image_container(host, ig, token, files[0], caption=cap)
     elif kind == "CAROUSEL":
         kids = []
         for f in files:
             if f.suffix.lower() in (".mp4", ".mov"):
                 k = video_container(host, ig, token, f, media_type="VIDEO", is_carousel_item="true")
             else:
-                k = g_post(host, f"{ig}/media", token, image_url=temp_url(f), is_carousel_item="true")["id"]
-            wait_ready(host, k, token, 5)
+                k = image_container(host, ig, token, f, is_carousel_item="true")
             kids.append(k)
         cid = g_post(host, f"{ig}/media", token, media_type="CAROUSEL", children=",".join(kids), caption=cap)["id"]
         wait_ready(host, cid, token, 3)
@@ -149,8 +201,7 @@ def publish(item, post):
         if f.suffix.lower() in (".mp4", ".mov"):
             cid = video_container(host, ig, token, f, media_type="STORIES")
         else:
-            cid = g_post(host, f"{ig}/media", token, media_type="STORIES", image_url=temp_url(f))["id"]
-        wait_ready(host, cid, token)
+            cid = image_container(host, ig, token, f, media_type="STORIES")
     else:
         raise RuntimeError("unknown type " + kind)
     mid = g_post(host, f"{ig}/media_publish", token, creation_id=cid)["id"]
@@ -163,8 +214,7 @@ def publish(item, post):
             if src.suffix.lower() in (".mp4", ".mov"):
                 sid = video_container(host, ig, token, src, media_type="STORIES")
             else:
-                sid = g_post(host, f"{ig}/media", token, media_type="STORIES", image_url=temp_url(src))["id"]
-            wait_ready(host, sid, token)
+                sid = image_container(host, ig, token, src, media_type="STORIES")
             result["story_id"] = g_post(host, f"{ig}/media_publish", token, creation_id=sid)["id"]
         except Exception as e:
             result["story_error"] = str(e)[:300]
