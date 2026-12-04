@@ -8,10 +8,10 @@ reply : sends every replies/<anything>.json = {"account":"top1","comment_id":"..
 import datetime as dt, json, os, pathlib, random, sys, time
 import requests
 
-API = "v23.0"
+API = "v25.0"
 ROOT = pathlib.Path(__file__).parent
 HOST = "https://graph.facebook.com"
-IG_IDS = {"top1": "17841480617597069"}
+IG_IDS = {"top1": "17841480617597069", "baddie": "17841409513574808"}
 SYNC_MIN = 55
 MAX_REPLIES_PER_RUN = 6
 

@@ -35,6 +35,7 @@ jobs:
         if: github.event.inputs.mode == '' || github.event.inputs.mode == 'run' || github.event.inputs.mode == null
         env:
           IG_TOKEN_TOP1: ${{ secrets.IG_TOKEN_TOP1 }}
+          IG_TOKEN_BADDIE: ${{ secrets.IG_TOKEN_BADDIE }}
         run: python comments.py
       - name: save state
         run: |

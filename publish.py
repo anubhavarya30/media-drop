@@ -17,9 +17,15 @@ Failures are written to queue/<id>/error.txt and retried on the next run (max 3 
 import datetime as dt, json, os, pathlib, sys, time
 import requests
 
-API = "v23.0"
+API = "v25.0"
 ROOT = pathlib.Path(__file__).parent
 SECRETS = {k: v for k, v in os.environ.items() if k.startswith("IG_TOKEN_") and v}
+# Accounts (Graph API v25.0, graph.facebook.com):
+#   top1   -> @thetop1percent.ai  17841480617597069  (Meta app "Content Scheduler")      secret IG_TOKEN_TOP1
+#   baddie -> @baddierender       17841409513574808  (Meta app "Baddie Render Stats")    secret IG_TOKEN_BADDIE
+# Optional post.json "ai_label": true/false sets Instagram's AI info label (is_ai_generated).
+# Default: on for every baddie post and every reel. Media rules: JPEG images (auto-converted), MP4 H.264/AAC,
+# carousels 2-10 items cropped to the first item's shape, 50 posts per 24 h (we stop at 45).
 MIN_GAP_MIN = 8  # never two posts on one account closer than this
 
 
@@ -181,6 +187,34 @@ def video_container(host, ig, token, path, minutes=10, **extra):
     raise RuntimeError("video failed on every route: " + " | ".join(errs))
 
 
+def wants_ai_label(post):
+    """Instagram's AI info label (is_ai_generated=true). Default: every @baddierender post (all AI made) and every reel (AI voice)."""
+    if "ai_label" in post:
+        return bool(post["ai_label"])
+    return post.get("account") == "baddie" or post.get("type") == "REEL"
+
+
+def with_ai_fallback(fn, ai, extra):
+    """Try with the AI label; if Instagram rejects that parameter, post without it rather than miss the slot."""
+    if ai:
+        try:
+            return fn(dict(extra, is_ai_generated="true"))
+        except Exception as e:
+            log("AI label rejected or failed, retrying without it:", str(e)[:200])
+    return fn(extra)
+
+
+def quota_ok(host, ig, token):
+    try:
+        d = g_get(host, f"{ig}/content_publishing_limit", token, fields="quota_usage,config").get("data", [{}])[0]
+        used = d.get("quota_usage", 0)
+        log("publishing quota used in last 24h:", used)
+        return used < 45
+    except Exception as e:
+        log("quota check skipped:", str(e)[:150])
+        return True
+
+
 def publish(item, post):
     token = token_for(post["account"])
     host, ig, username = resolve(token, post.get("ig_user_id"))
@@ -188,19 +222,23 @@ def publish(item, post):
     kind = post["type"].upper()
     files = [item / f for f in post["files"]]
     cap = post.get("caption", "")
+    ai = wants_ai_label(post)
+    if not quota_ok(host, ig, token):
+        raise RuntimeError("daily publishing quota nearly used (45 of 50); will retry next run")
     if kind == "REEL":
         extra = {"media_type": "REELS", "caption": cap, "share_to_feed": "true"}
         cid = None
+        make = lambda e: video_container(host, ig, token, files[0], **e)
         if post.get("cover"):
             try:
                 extra2 = dict(extra, cover_url=temp_url(as_jpeg(item / post["cover"])))
-                cid = video_container(host, ig, token, files[0], **extra2)
+                cid = with_ai_fallback(make, ai, extra2)
             except Exception as e:
                 log("with cover failed, retrying without cover:", str(e)[:200])
         if not cid:
-            cid = video_container(host, ig, token, files[0], **extra)
+            cid = with_ai_fallback(make, ai, extra)
     elif kind == "IMAGE":
-        cid = image_container(host, ig, token, files[0], caption=cap)
+        cid = with_ai_fallback(lambda e: image_container(host, ig, token, files[0], **e), ai, {"caption": cap})
     elif kind == "CAROUSEL":
         kids = []
         for f in files:
@@ -209,7 +247,8 @@ def publish(item, post):
             else:
                 k = image_container(host, ig, token, f, is_carousel_item="true")
             kids.append(k)
-        cid = g_post(host, f"{ig}/media", token, media_type="CAROUSEL", children=",".join(kids), caption=cap)["id"]
+        cid = with_ai_fallback(lambda e: g_post(host, f"{ig}/media", token, **e)["id"], ai,
+                               {"media_type": "CAROUSEL", "children": ",".join(kids), "caption": cap})
         wait_ready(host, cid, token, 3)
     elif kind == "STORY":
         f = files[0]
