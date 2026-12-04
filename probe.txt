@@ -1,0 +1,8 @@
+_catbox ERR catbox 412 Invalid uploader
+_freeimage https://iili.io/ontc3AB.jpg 200 image/jpeg 23747
+_uguu ERR HTTPSConnectionPool(host='uguu.se', port=443): Max retries exceeded with url: /upload (Caused by NameResolutionError("HTTPSConnection(host='uguu.se', port=443): Failed to resolve 'uguu.se' ([Errno -2]
+_tmpfiles ERR 'data'
+_litterbox ERR litterbox 412 <html>
+<head><title>412 Precondition Failed</title></head>
+<body>
+<center><h1>412 Precondition Fa
