@@ -1,5 +1,5 @@
 token ok -> @thetop1percent.ai via https://graph.facebook.com, API v25.0
 quota ok: True
-reel container with AI label: FINISHED (not published)
+reel container: FINISHED, AI label accepted: True (not published)
 carousel image container: ready True (not published)
 story image container: ready True (not published)
