@@ -399,6 +399,28 @@ if __name__ == "__main__":
             log("PROBE", line)
             with open(ROOT / "probe.txt", "a") as pf:
                 pf.write(line + "\n")
+    elif len(sys.argv) > 1 and sys.argv[1] == "dryrun":
+        # Full test without publishing: containers are built and processed, then left unpublished (they expire in 24 h).
+        lines = []
+        def note(x):
+            log("DRYRUN", x); lines.append(x)
+        try:
+            token = token_for("top1")
+            host, ig, u = resolve(token, "17841480617597069")
+            note(f"token ok -> @{u} via {host}, API {API}")
+            note(f"quota ok: {quota_ok(host, ig, token)}")
+            t = ROOT / "test"
+            rid = with_ai_fallback(lambda e: video_container(host, ig, token, t / "dry.mp4", **e), True,
+                                   {"media_type": "REELS", "caption": "dry run", "share_to_feed": "true"})
+            st = g_get(host, rid, token, fields="status_code")
+            note(f"reel container with AI label: {st.get('status_code')} (not published)")
+            iid = image_container(host, ig, token, t / "dry.png", is_carousel_item="true")
+            note(f"carousel image container: ready {bool(iid)} (not published)")
+            sid = image_container(host, ig, token, t / "dry.png", media_type="STORIES")
+            note(f"story image container: ready {bool(sid)} (not published)")
+        except Exception as e:
+            note("FAILED: " + str(e)[:400])
+        (ROOT / "dryrun.txt").write_text("\n".join(lines) + "\n")
     elif len(sys.argv) > 1 and sys.argv[1] == "check":
         for k in SECRETS:
             if k.startswith("IG_TOKEN_"):
