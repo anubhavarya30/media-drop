@@ -1,7 +1,7 @@
 name: publish
 on:
   push:
-    paths: ["queue/**"]
+    paths: ["queue/**", "replies/**"]
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
@@ -17,7 +17,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,6 +29,11 @@ jobs:
           IG_TOKEN_BADDIE: ${{ secrets.IG_TOKEN_BADDIE }}
           IG_TOKEN_ABU: ${{ secrets.IG_TOKEN_ABU }}
         run: python publish.py ${{ github.event.inputs.mode != 'run' && github.event.inputs.mode || '' }}
+      - name: comments
+        if: github.event.inputs.mode == '' || github.event.inputs.mode == 'run' || github.event.inputs.mode == null
+        env:
+          IG_TOKEN_TOP1: ${{ secrets.IG_TOKEN_TOP1 }}
+        run: python comments.py
       - name: save state
         run: |
           git config user.name "publisher"
