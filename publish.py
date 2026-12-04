@@ -287,9 +287,12 @@ if __name__ == "__main__":
             try:
                 u = h("/tmp/p.jpg")
                 r = requests.get(u, headers={"User-Agent": "facebookexternalhit/1.1"}, timeout=60)
-                log("PROBE", h.__name__, u, r.status_code, r.headers.get("content-type"), len(r.content))
+                line = f"{h.__name__} {u} {r.status_code} {r.headers.get('content-type')} {len(r.content)}"
             except Exception as e:
-                log("PROBE", h.__name__, "ERR", str(e)[:200])
+                line = f"{h.__name__} ERR {str(e)[:200]}"
+            log("PROBE", line)
+            with open(ROOT / "probe.txt", "a") as pf:
+                pf.write(line + "\n")
     elif len(sys.argv) > 1 and sys.argv[1] == "check":
         for k in SECRETS:
             if k.startswith("IG_TOKEN_"):
