@@ -63,13 +63,28 @@ def _tmpfiles(path):
     return u.replace("tmpfiles.org/", "tmpfiles.org/dl/", 1).replace("http://", "https://")
 
 
+def _catbox(path):
+    with open(path, "rb") as f:
+        r = requests.post("https://catbox.moe/user/api.php", data={"reqtype": "fileupload"}, files={"fileToUpload": f}, timeout=180)
+    if r.ok and r.text.startswith("https://"):
+        return r.text.strip()
+    raise RuntimeError(f"catbox {r.status_code} {r.text[:100]}")
+
+
+def _freeimage(path):
+    with open(path, "rb") as f:
+        r = requests.post("https://freeimage.host/api/1/upload", data={"key": "6d207e02198a847aa98d0a2a901485a5", "format": "json"},
+                          files={"source": f}, timeout=180)
+    return r.json()["image"]["url"]
+
+
 def _uguu(path):
     with open(path, "rb") as f:
         r = requests.post("https://uguu.se/upload", files={"files[]": f}, timeout=180)
     return r.json()["files"][0]["url"]
 
 
-HOSTS = [_tmpfiles, _uguu, _litterbox]
+HOSTS = [_catbox, _freeimage, _uguu, _tmpfiles, _litterbox]
 
 
 def public_urls(path):
@@ -265,7 +280,17 @@ def main():
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "check":
+    if len(sys.argv) > 1 and sys.argv[1] == "probe":
+        from PIL import Image
+        Image.new("RGB", (1080, 1350), (20, 20, 20)).save("/tmp/p.jpg", "JPEG")
+        for h in HOSTS:
+            try:
+                u = h("/tmp/p.jpg")
+                r = requests.get(u, headers={"User-Agent": "facebookexternalhit/1.1"}, timeout=60)
+                log("PROBE", h.__name__, u, r.status_code, r.headers.get("content-type"), len(r.content))
+            except Exception as e:
+                log("PROBE", h.__name__, "ERR", str(e)[:200])
+    elif len(sys.argv) > 1 and sys.argv[1] == "check":
         for k in SECRETS:
             if k.startswith("IG_TOKEN_"):
                 try:

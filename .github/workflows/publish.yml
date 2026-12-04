@@ -28,7 +28,7 @@ jobs:
           IG_TOKEN_TOP1: ${{ secrets.IG_TOKEN_TOP1 }}
           IG_TOKEN_BADDIE: ${{ secrets.IG_TOKEN_BADDIE }}
           IG_TOKEN_ABU: ${{ secrets.IG_TOKEN_ABU }}
-        run: python publish.py ${{ github.event.inputs.mode == 'check' && 'check' || '' }}
+        run: python publish.py ${{ github.event.inputs.mode != 'run' && github.event.inputs.mode || '' }}
       - name: save state
         run: |
           git config user.name "publisher"
