@@ -1,0 +1,19 @@
+{
+ "type": "CAROUSEL",
+ "files": [
+  "01.png",
+  "02.png",
+  "03.png",
+  "04.png",
+  "05.png",
+  "06.png",
+  "07.png",
+  "08.png"
+ ],
+ "caption": "AI explanations too complicated? Copy this one prompt that explains anything at your level. Prompt Tool #1. Save this.\n\nTHE FULL PROMPT (fill the brackets)\n\nROLE: You are a patient teacher who explains things simply.\nTASK: Explain {{topic}} to me.\nCONTEXT:\nMy level: {{beginner, some basics, or I work in this field}}\nWhy I need it: {{your goal, e.g. a meeting tomorrow}}\nRULES:\nUse one everyday analogy.\nDefine every technical term the first time you use it.\nMax 250 words.\nIf something is uncertain or debated, say so.\nOUTPUT, in 5 parts:\n1) The one sentence version\n2) The analogy\n3) How it works, in 3 steps\n4) One common misconception\n5) 3 questions to check I understood, without the answers. Wait for my replies.\n\nEXAMPLE\nTopic: VPN. Level: beginner. Why: picking one for travel.\nSample reply (shortened): \"A VPN sends your traffic through an encrypted tunnel to another server first. Like sealing a letter and letting a friend forward it.\" Check question 1: \"What can the VPN company still see?\"\n\nWHY IT WORKS\nAnthropic's own prompting guide (Claude developer docs, \"Be clear and direct\"): \"Think of Claude as a brilliant but new employee who lacks context on your norms and workflows. The more precisely you explain what you want, the better the result.\" The same guide says adding context or motivation helps the model give more targeted responses. The structure works in any AI chat.\n\nFine print: AI can still get facts wrong. Check anything important against a trusted source.\n\nChecked Dec 3, 2026 on Anthropic's Claude developer docs (Prompting best practices).\n\nNo \"comment for the link\". Everything is right here.\n\nSend this to the friend who nods along in meetings and googles everything after. Save it and follow @thetop1percent.ai for daily 1% edges.\n\n#promptengineering #aiprompts #chatgptprompts #learnwithai #aitips",
+ "publish_after": "2026-12-03T20:20:00-06:00",
+ "story_after": true,
+ "story_file": "story.png",
+ "account": "top1",
+ "ig_user_id": "17841480617597069"
+}

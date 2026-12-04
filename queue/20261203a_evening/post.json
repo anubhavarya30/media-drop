@@ -1,0 +1,12 @@
+{
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "Long document prompt tip: put the document first and your question last. Anthropic's own docs say this order improves answers by up to 30% in their tests. Save this.\n\nFrom Anthropic's \"Prompting best practices\" guide (Claude developer docs), section Long context prompting, for big inputs (around 20k+ tokens, like long PDFs, reports, contracts, transcripts):\n\"Queries at the end can improve response quality by up to 30 percent in tests, especially with complex, multidocument inputs.\"\n\nTHE ORDER\n1) Paste the long document (or documents) at the top.\n2) Several files? Label each one, e.g. \"Document 1: [name]\" above each one, so the AI knows which is which.\n3) Instructions and your question go at the very bottom.\n\nTHEN ADD THIS (same guide: \"Ground responses in quotes\"). Copy it under your document:\n\"First, quote the parts of the document above that answer my question, word for word. Then answer using only those quotes. If the document doesn't answer it, say so.\nMy question: [YOUR QUESTION]\"\n\nWhy it helps: the quotes make the AI find the evidence before it answers, and you can check every claim against the source in seconds.\n\nFine print: this is for long inputs. For a two line question, order barely matters. \"Up to 30%\" is Anthropic's test result, not a promise for every prompt. The guide is written for Claude, but the structure is a sensible habit with any AI chat.\n\nChecked Dec 2, 2026 on Anthropic's Claude developer docs (platform.claude.com, Prompting best practices, Long context prompting).\n\nNo \"comment for the link\". Everything is right here.\n\nSend this to the friend who pastes whole PDFs and asks \"summarize this\". Save it and follow @thetop1percent.ai for daily 1% edges.\n\n#promptengineering #aiprompts #claudeai #chatgpttips #aitips",
+ "publish_after": "2026-12-03T19:20:00-06:00",
+ "story_after": true,
+ "account": "top1",
+ "ig_user_id": "17841480617597069"
+}

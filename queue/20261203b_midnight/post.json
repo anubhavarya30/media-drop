@@ -1,0 +1,12 @@
+{
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "Midnight Tip #15: why AI gives you suggestions when you wanted it to actually make the changes. The fix is one word. Save this.\n\nFrom Anthropic's own \"Prompting best practices\" guide (Claude developer docs):\n\"If you say 'can you suggest some changes,' Claude will sometimes provide suggestions rather than implementing them, even if making changes might be what you intended.\"\n\nTheir example:\nLess effective (it will only suggest): \"Can you suggest some changes to improve this function?\"\nMore effective (it makes the changes): \"Change this function to improve its performance.\"\n\nDo this tonight:\n1) Want it done? Start with a direct verb: Change, Rewrite, Fix, Make these edits.\n2) Want options only? Say so: \"Give me 3 ideas. Don't change anything yet.\"\n3) Working with files or code? Add one standing line to your custom instructions or project:\n\"By default, make the changes I ask for instead of only suggesting them. If my request is unclear, ask one question first.\"\n\nCopy and paste version:\nBefore: \"Can you suggest some changes to my cover letter?\"\nAfter: \"Rewrite my cover letter for this job. Keep it under 250 words and show me what you changed.\"\n\nSame guide, other direction: if you want it to hold back, tell it to give recommendations and only edit when you clearly ask.\n\nChecked Dec 3, 2026 on Anthropic's Claude developer docs (platform.claude.com, Prompting best practices, Tool use section).\n\nNo \"comment for the link\". Everything is right here.\n\nSend this to the night owl in your life whose AI keeps suggesting instead of doing. Save it and follow @thetop1percent.ai for a new Midnight Tip every night.\n\n#midnighttip #promptengineering #claudeai #aitips #chatgpttips",
+ "publish_after": "2026-12-03T19:40:00-06:00",
+ "story_after": true,
+ "account": "top1",
+ "ig_user_id": "17841480617597069"
+}
