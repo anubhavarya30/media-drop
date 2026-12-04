@@ -1,0 +1,227 @@
+"""Publish queued Instagram posts through Instagram's official Graph API (free).
+
+Queue format: queue/<id>/post.json + media files next to it.
+post.json = {
+  "account": "top1",                 # token secret = IG_TOKEN_<ACCOUNT upper>, e.g. IG_TOKEN_TOP1
+  "ig_user_id": "17841480617597069", # optional, used if the token can't tell us
+  "type": "REEL" | "CAROUSEL" | "IMAGE" | "STORY",
+  "files": ["reel.mp4"] or ["01.png", "02.png", ...],   # in order
+  "cover": "cover.png",              # optional, REEL only
+  "caption": "...",                  # not used for STORY
+  "publish_after": "2026-12-03T19:13:00-06:00",  # optional; post at or after this time
+  "story_after": true                # optional; also share the cover / first image to Stories
+}
+After a post goes live: done/<id>/result.json gets the permalink and the media files are removed.
+Failures are written to queue/<id>/error.txt and retried on the next run (max 3 tries).
+"""
+import datetime as dt, json, os, pathlib, sys, time
+import requests
+
+API = "v23.0"
+ROOT = pathlib.Path(__file__).parent
+SECRETS = json.loads(os.environ.get("SECRETS_JSON") or "{}")
+MIN_GAP_MIN = 8  # never two posts on one account closer than this
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+def token_for(account):
+    t = SECRETS.get("IG_TOKEN_" + account.upper()) or os.environ.get("IG_TOKEN_" + account.upper())
+    if not t:
+        raise RuntimeError(f"secret IG_TOKEN_{account.upper()} is missing")
+    return t
+
+
+def resolve(token, ig_hint):
+    """Find which Graph host this token works on, and the IG user id."""
+    r = requests.get(f"https://graph.instagram.com/{API}/me", params={"fields": "user_id,username", "access_token": token}, timeout=30)
+    if r.ok and r.json().get("user_id"):
+        j = r.json(); return "https://graph.instagram.com", str(j["user_id"]), j.get("username")
+    if ig_hint:
+        r = requests.get(f"https://graph.facebook.com/{API}/{ig_hint}", params={"fields": "username", "access_token": token}, timeout=30)
+        if r.ok:
+            return "https://graph.facebook.com", ig_hint, r.json().get("username")
+        log("graph.facebook.com check:", r.status_code, r.text[:300])
+    raise RuntimeError("token not accepted by graph.instagram.com or graph.facebook.com")
+
+
+def temp_url(path):
+    """Upload a file to a short-lived public host so Instagram can fetch it."""
+    errs = []
+    try:
+        with open(path, "rb") as f:
+            r = requests.post("https://litterbox.catbox.moe/resources/internals/api.php",
+                              data={"reqtype": "fileupload", "time": "1h"}, files={"fileToUpload": f}, timeout=180)
+        if r.ok and r.text.startswith("https://"):
+            return r.text.strip()
+        errs.append(f"litterbox {r.status_code} {r.text[:100]}")
+    except Exception as e:
+        errs.append(f"litterbox {e}")
+    try:
+        with open(path, "rb") as f:
+            r = requests.post("https://tmpfiles.org/api/v1/upload", files={"file": f}, timeout=180)
+        u = r.json()["data"]["url"]
+        return u.replace("tmpfiles.org/", "tmpfiles.org/dl/", 1).replace("http://", "https://")
+    except Exception as e:
+        errs.append(f"tmpfiles {e}")
+    raise RuntimeError("temp hosting failed: " + "; ".join(errs))
+
+
+def g_post(host, path, token, **params):
+    params["access_token"] = token
+    r = requests.post(f"{host}/{API}/{path}", data=params, timeout=120)
+    if not r.ok:
+        raise RuntimeError(f"POST {path} -> {r.status_code} {r.text[:500]}")
+    return r.json()
+
+
+def g_get(host, path, token, **params):
+    params["access_token"] = token
+    r = requests.get(f"{host}/{API}/{path}", params=params, timeout=60)
+    if not r.ok:
+        raise RuntimeError(f"GET {path} -> {r.status_code} {r.text[:500]}")
+    return r.json()
+
+
+def wait_ready(host, cid, token, minutes=10):
+    for _ in range(minutes * 6):
+        s = g_get(host, cid, token, fields="status_code,status")
+        code = s.get("status_code")
+        if code == "FINISHED":
+            return
+        if code in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"container {cid} {code}: {s.get('status')}")
+        time.sleep(10)
+    raise RuntimeError(f"container {cid} not ready after {minutes} min")
+
+
+def video_container(host, ig, token, path, **extra):
+    """Try a temp public URL first; fall back to Instagram's resumable upload."""
+    try:
+        url = temp_url(path)
+        return g_post(host, f"{ig}/media", token, video_url=url, **extra)["id"]
+    except Exception as e:
+        log("video_url route failed, trying resumable upload:", e)
+    c = g_post(host, f"{ig}/media", token, upload_type="resumable", **extra)
+    size = os.path.getsize(path)
+    with open(path, "rb") as f:
+        r = requests.post(c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{API}/{c['id']}",
+                          headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)}, data=f, timeout=600)
+    if not r.ok:
+        raise RuntimeError(f"resumable upload {r.status_code} {r.text[:300]}")
+    return c["id"]
+
+
+def publish(item, post):
+    token = token_for(post["account"])
+    host, ig, username = resolve(token, post.get("ig_user_id"))
+    log(f"account @{username} ({ig}) via {host}")
+    kind = post["type"].upper()
+    files = [item / f for f in post["files"]]
+    cap = post.get("caption", "")
+    if kind == "REEL":
+        extra = {"media_type": "REELS", "caption": cap, "share_to_feed": "true"}
+        if post.get("cover"):
+            try:
+                extra["cover_url"] = temp_url(item / post["cover"])
+            except Exception as e:
+                log("cover skipped:", e)
+        cid = video_container(host, ig, token, files[0], **extra)
+        wait_ready(host, cid, token)
+    elif kind == "IMAGE":
+        cid = g_post(host, f"{ig}/media", token, image_url=temp_url(files[0]), caption=cap)["id"]
+        wait_ready(host, cid, token, 3)
+    elif kind == "CAROUSEL":
+        kids = []
+        for f in files:
+            if f.suffix.lower() in (".mp4", ".mov"):
+                k = video_container(host, ig, token, f, media_type="VIDEO", is_carousel_item="true")
+            else:
+                k = g_post(host, f"{ig}/media", token, image_url=temp_url(f), is_carousel_item="true")["id"]
+            wait_ready(host, k, token, 5)
+            kids.append(k)
+        cid = g_post(host, f"{ig}/media", token, media_type="CAROUSEL", children=",".join(kids), caption=cap)["id"]
+        wait_ready(host, cid, token, 3)
+    elif kind == "STORY":
+        f = files[0]
+        if f.suffix.lower() in (".mp4", ".mov"):
+            cid = video_container(host, ig, token, f, media_type="STORIES")
+        else:
+            cid = g_post(host, f"{ig}/media", token, media_type="STORIES", image_url=temp_url(f))["id"]
+        wait_ready(host, cid, token)
+    else:
+        raise RuntimeError("unknown type " + kind)
+    mid = g_post(host, f"{ig}/media_publish", token, creation_id=cid)["id"]
+    link = g_get(host, mid, token, fields="permalink").get("permalink", "")
+    log("PUBLISHED", kind, mid, link)
+    result = {"media_id": mid, "permalink": link, "published_at": dt.datetime.now(dt.timezone.utc).isoformat()}
+    if post.get("story_after") and kind != "STORY":
+        try:
+            src = item / (post.get("story_file") or post.get("cover") or post["files"][0])
+            if src.suffix.lower() in (".mp4", ".mov"):
+                sid = video_container(host, ig, token, src, media_type="STORIES")
+            else:
+                sid = g_post(host, f"{ig}/media", token, media_type="STORIES", image_url=temp_url(src))["id"]
+            wait_ready(host, sid, token)
+            result["story_id"] = g_post(host, f"{ig}/media_publish", token, creation_id=sid)["id"]
+        except Exception as e:
+            result["story_error"] = str(e)[:300]
+    return result
+
+
+def main():
+    now = dt.datetime.now(dt.timezone.utc)
+    state_p = ROOT / "state.json"
+    state = json.loads(state_p.read_text()) if state_p.exists() else {}
+    items = sorted(p for p in (ROOT / "queue").iterdir() if (p / "post.json").exists()) if (ROOT / "queue").exists() else []
+    done_any = False
+    for item in items:
+        post = json.loads((item / "post.json").read_text())
+        acct = post["account"]
+        when = post.get("publish_after")
+        if when and dt.datetime.fromisoformat(when) > now:
+            continue
+        last = state.get(acct)
+        if last and (now - dt.datetime.fromisoformat(last)).total_seconds() < MIN_GAP_MIN * 60:
+            log(f"{item.name}: waiting, last {acct} post was under {MIN_GAP_MIN} min ago")
+            continue
+        tries = int((item / "tries").read_text()) if (item / "tries").exists() else 0
+        if tries >= 3:
+            continue
+        log("==>", item.name)
+        try:
+            res = publish(item, post)
+        except Exception as e:
+            log("FAILED", item.name, e)
+            (item / "tries").write_text(str(tries + 1))
+            (item / "error.txt").write_text(f"{now.isoformat()} {e}\n")
+            done_any = True
+            continue
+        dest = ROOT / "done" / item.name
+        dest.mkdir(parents=True, exist_ok=True)
+        (dest / "post.json").write_text(json.dumps(post, indent=1))
+        (dest / "result.json").write_text(json.dumps(res, indent=1))
+        for f in item.iterdir():
+            f.unlink()
+        item.rmdir()
+        state[acct] = dt.datetime.now(dt.timezone.utc).isoformat()
+        state_p.write_text(json.dumps(state, indent=1))
+        done_any = True
+        now = dt.datetime.now(dt.timezone.utc)
+    if not done_any:
+        log("nothing due")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "check":
+        for k in SECRETS:
+            if k.startswith("IG_TOKEN_"):
+                try:
+                    h, ig, u = resolve(SECRETS[k], "17841480617597069" if k == "IG_TOKEN_TOP1" else None)
+                    log(k, "OK ->", "@" + str(u), ig, h)
+                except Exception as e:
+                    log(k, "FAILED:", e)
+    else:
+        main()
