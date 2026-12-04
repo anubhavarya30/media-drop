@@ -14,12 +14,14 @@ permissions:
 concurrency:
   group: publish
   cancel-in-progress: false
+# runs always start from the newest main (never the commit that triggered them) so nothing posts twice
 jobs:
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 0 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q requests pillow

@@ -286,7 +286,20 @@ def main():
         time.sleep(w)
 
 
+def sync_repo():
+    """Inside Actions: always work from the newest main, so a run never re-posts something another run already posted."""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    import subprocess
+    subprocess.run("git stash -q; git pull --rebase -q origin main; git stash pop -q", shell=True, cwd=ROOT)
+
+
+def already_done(name):
+    return (ROOT / "done" / name / "result.json").exists()
+
+
 def main_once():
+    sync_repo()
     now = dt.datetime.now(dt.timezone.utc)
     state_p = ROOT / "state.json"
     state = json.loads(state_p.read_text()) if state_p.exists() else {}
@@ -304,6 +317,10 @@ def main_once():
             continue
         tries = int((item / "tries").read_text()) if (item / "tries").exists() else 0
         if tries >= 3:
+            continue
+        sync_repo()
+        if already_done(item.name) or not (item / "post.json").exists():
+            log(item.name, "already posted by another run, skipping")
             continue
         log("==>", item.name)
         try:
