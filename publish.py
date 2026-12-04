@@ -195,12 +195,19 @@ def wants_ai_label(post):
 
 def with_ai_fallback(fn, ai, extra):
     """Try with the AI label; if Instagram rejects that parameter, post without it rather than miss the slot."""
+    global AI_LABEL_USED
     if ai:
         try:
-            return fn(dict(extra, is_ai_generated="true"))
+            r = fn(dict(extra, is_ai_generated="true"))
+            AI_LABEL_USED = True
+            return r
         except Exception as e:
             log("AI label rejected or failed, retrying without it:", str(e)[:200])
+    AI_LABEL_USED = False
     return fn(extra)
+
+
+AI_LABEL_USED = None
 
 
 def quota_ok(host, ig, token):
@@ -413,7 +420,7 @@ if __name__ == "__main__":
             rid = with_ai_fallback(lambda e: video_container(host, ig, token, t / "dry.mp4", **e), True,
                                    {"media_type": "REELS", "caption": "dry run", "share_to_feed": "true"})
             st = g_get(host, rid, token, fields="status_code")
-            note(f"reel container with AI label: {st.get('status_code')} (not published)")
+            note(f"reel container: {st.get('status_code')}, AI label accepted: {AI_LABEL_USED} (not published)")
             iid = image_container(host, ig, token, t / "dry.png", is_carousel_item="true")
             note(f"carousel image container: ready {bool(iid)} (not published)")
             sid = image_container(host, ig, token, t / "dry.png", media_type="STORIES")
