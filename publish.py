@@ -236,7 +236,42 @@ def publish(item, post):
     return result
 
 
+def next_wait():
+    """Seconds until the next queued post can go out, if that is within WAIT_MAX_MIN; else None."""
+    now = dt.datetime.now(dt.timezone.utc)
+    state_p = ROOT / "state.json"
+    state = json.loads(state_p.read_text()) if state_p.exists() else {}
+    best = None
+    for item in (ROOT / "queue").glob("*/post.json"):
+        if (item.parent / "tries").exists() and int((item.parent / "tries").read_text()) >= 3:
+            continue
+        post = json.loads(item.read_text())
+        t = dt.datetime.fromisoformat(post["publish_after"]) if post.get("publish_after") else now
+        last = state.get(post["account"])
+        if last:
+            t = max(t, dt.datetime.fromisoformat(last) + dt.timedelta(minutes=MIN_GAP_MIN))
+        w = (t - now).total_seconds()
+        best = w if best is None else min(best, w)
+    if best is not None and best <= WAIT_MAX_MIN * 60:
+        return max(best, 0) + 5
+    return None
+
+
+WAIT_MAX_MIN = 30
+
+
 def main():
+    end = time.time() + 40 * 60
+    while True:
+        main_once()
+        w = next_wait()
+        if w is None or time.time() + w > end:
+            break
+        log(f"next post due in {int(w)} s, waiting")
+        time.sleep(w)
+
+
+def main_once():
     now = dt.datetime.now(dt.timezone.utc)
     state_p = ROOT / "state.json"
     state = json.loads(state_p.read_text()) if state_p.exists() else {}
