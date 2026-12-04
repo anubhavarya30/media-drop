@@ -19,7 +19,7 @@ import requests
 
 API = "v23.0"
 ROOT = pathlib.Path(__file__).parent
-SECRETS = json.loads(os.environ.get("SECRETS_JSON") or "{}")
+SECRETS = {k: v for k, v in os.environ.items() if k.startswith("IG_TOKEN_") and v}
 MIN_GAP_MIN = 8  # never two posts on one account closer than this
 
 

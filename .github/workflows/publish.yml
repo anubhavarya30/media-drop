@@ -25,7 +25,9 @@ jobs:
       - run: pip install -q requests
       - name: publish
         env:
-          SECRETS_JSON: ${{ toJSON(secrets) }}
+          IG_TOKEN_TOP1: ${{ secrets.IG_TOKEN_TOP1 }}
+          IG_TOKEN_BADDIE: ${{ secrets.IG_TOKEN_BADDIE }}
+          IG_TOKEN_ABU: ${{ secrets.IG_TOKEN_ABU }}
         run: python publish.py ${{ github.event.inputs.mode == 'check' && 'check' || '' }}
       - name: save state
         run: |
