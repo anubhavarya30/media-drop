@@ -1,0 +1,12 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "AI explanations too complicated? This explain anything prompt fixes it in 4 parts. Prompt Tool in 20 seconds. Save this.\n\nTHE FULL PROMPT (fill the brackets, works in any AI chat)\n\nROLE: You are a patient teacher who explains things simply.\nTASK: Explain [topic] to me.\nCONTEXT:\nMy level: [beginner, some basics, or I work in this field]\nWhy I need it: [your goal, e.g. a meeting tomorrow]\nRULES:\nUse one everyday analogy.\nDefine every technical term the first time you use it.\nMax 250 words.\nIf something is uncertain or debated, say so.\nOUTPUT, in 5 parts:\n1) The one sentence version\n2) The analogy\n3) How it works, in 3 steps\n4) One common misconception\n5) 3 questions to check I understood, without the answers. Wait for my replies.\n\nBEFORE: \"Explain VPNs.\" You get protocol names and jargon.\nAFTER: \"A VPN is like sealing a letter and letting a friend forward it.\" Then a check question: \"What can the VPN company still see?\"\n\nWHY IT WORKS\nAnthropic's own prompting guide (Claude developer docs, \"Be clear and direct\"): \"Think of Claude as a brilliant but new employee who lacks context on your norms and workflows. The more precisely you explain what you want, the better the result.\" The same guide says giving the reason behind your instructions helps it give more targeted answers.\n\nFine print: AI can still get facts wrong. Check anything important against a trusted source.\n\nChecked Dec 3, 2026 on Anthropic's Claude developer docs (Prompting best practices).\n\nNo \"comment for the link\". Everything is right here.\n\nSend this to the friend who nods along in meetings and googles everything after. Save it and follow @thetop1percent.ai for daily 1% edges.\n\n#promptengineering #aiprompts #chatgptprompts #learnwithai #aitips",
+ "publish_after": "2026-12-03T20:30:00-06:00",
+ "story_after": true
+}
