@@ -1,0 +1,18 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "01.png",
+  "02.png",
+  "03.png",
+  "04.png",
+  "05.png",
+  "06.png",
+  "07.png"
+ ],
+ "caption": "Pre mortem prompt: before you decide, make AI kill the idea. Prompt Tool #2. Copy it below. Save this.\n\nTHE METHOD\nPsychologist Gary Klein's \"premortem\" (Harvard Business Review, September 2007): assume the project already failed, then list every reason why. The article cites 1989 research finding that \"prospective hindsight\", imagining an outcome has already happened, raised people's ability to correctly identify reasons for future outcomes by 30%.\n\nTHE FULL PROMPT (fill the brackets)\n\nROLE: You are a skeptical advisor. Your job is to find what I'm missing, not to cheer me on.\nCONTEXT:\nMy decision: {{decision}}\nMy deadline: {{deadline}}\nWhat I know so far: {{facts}}\nRULES:\nIt is 6 months from now and this decision failed.\nList the 7 most likely reasons it failed, most likely first.\nLabel anything you are guessing as a guess.\nDon't soften it.\nOUTPUT, as a table:\nCause | how likely (high, medium, low) | early warning sign | what I can check this week\nThen: the one change I should make today.\n\nEXAMPLE\nDecision: switch jobs to a startup in January.\nA cause it might list: \"Runway ran out sooner than expected. Warning sign: no funding news for a year. Check: ask about runway in the final interview.\"\n\nUse it for job moves, launches, big purchases, hiring. Then decide with your eyes open.\n\nFine print: AI doesn't know your situation; its causes are prompts for your own thinking, not predictions.\n\nNo \"comment for the link\". The whole prompt is right here.\n\nSend this to a friend about to make a big decision. Save it and follow @thetop1percent.ai for daily 1% edges.\n\n#promptengineering #aiprompts #chatgptprompts #decisionmaking #productivity",
+ "publish_after": "2026-12-05T13:23:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
