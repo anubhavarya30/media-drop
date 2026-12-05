@@ -339,8 +339,23 @@ def sync_repo():
     subprocess.run("git stash -q; git pull --rebase -q origin main; git stash pop -q", shell=True, cwd=ROOT)
 
 
+def slot_key(name):
+    """20261204b_afternoon -> ('20261204', 'afternoon'); None for names without that shape."""
+    import re
+    m = re.match(r"^(\d{8})[a-z]?_(morning|afternoon|evening|midnight)", name)
+    return (m.group(1), m.group(2)) if m else None
+
+
 def already_done(name):
-    return (ROOT / "done" / name / "result.json").exists()
+    if (ROOT / "done" / name / "result.json").exists():
+        return True
+    k = slot_key(name)  # one post per slot per day, whoever queued it
+    if k:
+        for d in (ROOT / "done").glob(f"{k[0]}*_{k[1]}*"):
+            if (d / "result.json").exists() and slot_key(d.name) == k:
+                log(name, "slot already posted as", d.name)
+                return True
+    return False
 
 
 def main_once():
