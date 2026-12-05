@@ -1,0 +1,18 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "01.png",
+  "02.png",
+  "03.png",
+  "04.png",
+  "05.png",
+  "06.png",
+  "07.png"
+ ],
+ "caption": "Free AI tutors: 4 study modes already inside apps you use, all on the free plan. How to turn each one on, plus a prompt to paste. Save this.\n\n1) CHATGPT STUDY MODE\nTurn on: Tools, then \"Study and learn\". Available to logged in Free users.\nPrompt: \"Teach me {{topic}} for my exam on {{date}}. Check what I already know first, then go one step at a time.\"\n\n2) GEMINI GUIDED LEARNING\nTurn on: Guided Learning toggle in the prompt bar. Google rolled its learning tools out to everyone.\nPrompt: \"Help me understand {{concept}}. Don't give me the answer. Make me a short study plan and quiz me as we go.\"\n\n3) CLAUDE LEARNING STYLE\nTurn on: the style menu, then \"Learning\". Anthropic opened it to all Claude.ai users.\nPrompt: \"I'm stuck on {{problem}}. Ask me questions until I solve it myself. Only hint, never solve it for me.\"\n\n4) NOTEBOOKLM\nFree with a Google account. Upload your notes or slides; it can make flashcards, quizzes and Audio Overviews from them (the free plan has daily limits).\nPrompt: \"From my sources only, make 15 flashcards and a 10 question quiz. Tell me which source each answer comes from.\"\n\nWhy these beat plain chat: all four make you answer questions instead of just reading answers, and testing yourself is one of the best rated study methods there is.\n\nMenus move around: if you can't find a toggle, ask the app \"how do I turn on study mode?\"\n\nChecked Dec 5, 2026 on OpenAI, Google and Anthropic announcements and Google's NotebookLM help pages.\n\nNo \"comment for the link\". Everything is right here.\n\nSend this to a friend with exams coming. Save it and follow @thetop1percent.ai for daily 1% edges.\n\n#freeaitools #studytips #aitools #studentlife #learnwithai",
+ "publish_after": "2026-12-05T07:37:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
