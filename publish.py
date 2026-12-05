@@ -317,11 +317,11 @@ def next_wait():
     return None
 
 
-WAIT_MAX_MIN = 30
+WAIT_MAX_MIN = 55
 
 
 def main():
-    end = time.time() + 40 * 60
+    end = time.time() + 62 * 60
     while True:
         main_once()
         w = next_wait()
