@@ -1,0 +1,12 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "Midnight Tip #16: hard question for AI? Let it think before it answers. Anthropic's own prompting guide says this improves accuracy on complex tasks. Save this.\n\nFrom Anthropic's Claude docs (\"Let Claude think\", chain of thought prompting): for complex tasks like research, analysis or problem solving, giving Claude space to think can dramatically improve its performance.\n\nDo this tonight:\n1) For a hard question, add one line: \"Think step by step before you answer.\"\n2) Want it cleaner? \"Write your thinking first, then give me only the final answer under the heading ANSWER.\"\n3) Skip it for quick questions. The same docs note that longer output adds waiting time.\n\nThe detail most people miss: the docs say the thinking has to actually be written out. If the model never writes its reasoning, no thinking happened.\n\nUsing a model with a built in thinking mode? Anthropic's tips say high level instructions like \"think deeply about this\" often work better there than step by step scripts.\n\nChecked Dec 4, 2026 on Anthropic's Claude developer docs (Let Claude think; Extended thinking tips).\n\nNo \"comment for the link\". Everything is right here.\n\nSend this to the night owl in your life. Save it and follow @thetop1percent.ai for a new Midnight Tip every night.\n\n#midnighttip #promptengineering #claudeai #aitips #chatgpttips",
+ "publish_after": "2026-12-05T00:00:00-06:00",
+ "story_after": true
+}
