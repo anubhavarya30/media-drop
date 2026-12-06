@@ -1,0 +1,16 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "01.png",
+  "02.png",
+  "03.png",
+  "04.png",
+  "05.png"
+ ],
+ "caption": "Prompting cheat sheet: 6 rules straight from the AI makers' own docs. Save this.\n\n01 SAY \"DO IT\", NOT \"CAN YOU\"\nAnthropic's guide: \"can you suggest some changes\" can get you suggestions instead of changes. Say \"Change this\", \"Rewrite this\".\n\n02 LET IT THINK FIRST\nAnthropic's guide: for complex tasks, giving the model space to think, e.g. \"think step by step\", can improve the answer.\n\n03 LONG DOCUMENT FIRST, QUESTION LAST\nAnthropic's long context tips: put long documents at the top and your question at the end; their tests found answers improved by up to 30%.\n\n04 GIVE THE WHY\nAnthropic's guide: explaining the reason behind an instruction helps the model give a more targeted answer.\n\n05 NAME THE LENGTH\nOpenAI's guide: say \"3 to 5 sentences\", not \"fairly short\".\n\n06 EDIT, DON'T ARGUE\nWhen an answer goes wrong, edit your original message and resend instead of stacking corrections (Claude's help pages describe editing an earlier message to branch the chat).\n\nBEFORE: \"Can you suggest some changes to my email?\"\nAFTER: \"Rewrite my email. 3 to 5 sentences. Keep the friendly tone.\"\n\nEach rule came from a Midnight Tip; the full versions are on our profile.\n\nChecked on Anthropic's Claude developer docs and support pages and OpenAI's prompt engineering guide.\n\nNo \"comment for the link\". Everything is right here.\n\nSend this to a friend who argues with AI. Save it and follow @thetop1percent.ai for daily 1% edges.\n\n#promptengineering #aiprompts #chatgpttips #claudeai #aitips",
+ "publish_after": "2026-12-06T07:37:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
