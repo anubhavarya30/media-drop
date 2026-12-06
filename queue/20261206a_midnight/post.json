@@ -1,0 +1,12 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "Midnight Tip #17: stop arguing with AI. When an answer goes wrong, edit your message instead of piling on corrections. Save this.\n\nWhy: every correction you type stays in the chat, and so does the wrong answer. Editing your original message lets the AI answer the fixed request from a cleaner starting point.\n\nDo this tonight:\n1) Find the message that led to the bad answer.\n2) Edit it: add the missing detail, the format you wanted, or what to avoid.\n3) Resend. You get a fresh reply to the corrected request.\n\nWhere it lives:\nClaude: hover your message (or press and hold on mobile) and tap Edit. Anthropic's help pages describe this as going back to an earlier message to start a new branch of the conversation.\nChatGPT: the pencil on your message. Editing behaviour has changed in 2026 and can differ by model; some versions only let you edit your latest message, or open the edit as a new branch.\n\nTip inside the tip: if you are 3 corrections deep, edit the first message and fold all 3 fixes into it.\n\nChecked Dec 5, 2026 on Anthropic's support pages and OpenAI's help and community pages.\n\nNo \"comment for the link\". Everything is right here.\n\nSend this to the night owl in your life. Save it and follow @thetop1percent.ai for a new Midnight Tip every night.\n\n#midnighttip #promptengineering #chatgpttips #claudeai #aitips",
+ "publish_after": "2026-12-06T00:00:00-06:00",
+ "story_after": true
+}
