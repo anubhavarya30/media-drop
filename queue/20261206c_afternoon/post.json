@@ -1,0 +1,18 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "01.png",
+  "02.png",
+  "03.png",
+  "04.png",
+  "05.png",
+  "06.png",
+  "07.png"
+ ],
+ "caption": "Prompt upgrader: paste a bad prompt, get a great one. Prompt Tool #3. Copy it below. Save this.\n\nTHE PROMPT UPGRADER (works in any AI chat)\n\n\"Here is my rough prompt: {{paste your prompt}}\nBefore rewriting it, ask me the 3 questions that would improve it most. Wait for my answers.\nThen rewrite it in 5 labelled parts:\nROLE: who you should act as\nTASK: exactly what to do\nCONTEXT: who it's for and why\nRULES: what to include and avoid, length, tone\nOUTPUT: the exact format I want\nFinally, list what you changed and why in 3 bullets.\"\n\nThe 3 questions it usually asks: who will read the result, what a great result looks like, and what to avoid. Answering them is where the upgrade comes from.\n\nEXAMPLE\nBefore: \"Write a LinkedIn post about my new job.\"\nAfter: ROLE: career coach who writes plainly. TASK: write a short post announcing my new role. CONTEXT: {{role}} at {{company}}, audience is former colleagues. RULES: under 120 words, no buzzwords, thank my old team. OUTPUT: post + 2 alternative first lines.\n\nFOR BUILDERS\nAnthropic's Claude Console has a built in prompt improver. Its docs say it works with all Claude models and adds step by step reasoning; the trade off is longer, slower answers, so simpler prompts can suit quick tasks.\n\nChecked Dec 6, 2026 on Anthropic's Claude developer docs (Console prompting tools).\n\nNo \"comment for the link\". The whole prompt is right here.\n\nSend this to a friend whose prompts are one line long. Save it and follow @thetop1percent.ai for daily 1% edges.\n\n#promptengineering #aiprompts #chatgptprompts #claudeai #aitips",
+ "publish_after": "2026-12-06T13:23:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
