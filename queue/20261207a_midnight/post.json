@@ -1,0 +1,12 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "Midnight Tip #18: put your question last. When you give AI a long document, paste the document first and ask your question at the very end. Save this.\n\nWhy: Anthropic's own long-context prompting guide says to put long documents near the top of the prompt, above your question and instructions, and reports that questions at the end can improve response quality by up to 30% in its tests, especially with complex, multi-document inputs.\n\nDo this tonight:\n1) Paste the report, contract, notes or transcript first.\n2) Under it, write your instructions.\n3) End with one clear question.\n\nTip inside the tip: ask it to pull out the exact quotes that matter before answering. Anthropic suggests this too; it helps the model focus on the relevant parts of a long document.\n\nBonus for several files: label each one (for example \"Document 1: Q3 report\") so the AI knows which one you mean.\n\nChecked Dec 6, 2026 in Anthropic's long context prompting docs.\n\nNo \"comment for the link\". Everything is right here.\n\nSend this to someone who pastes 40 pages and asks \"thoughts?\". Save it and follow @thetop1percent.ai for a new Midnight Tip every night.\n\n#midnighttip #promptengineering #claudeai #chatgpttips #aitips",
+ "publish_after": "2026-12-07T00:00:00-06:00",
+ "story_after": true
+}
