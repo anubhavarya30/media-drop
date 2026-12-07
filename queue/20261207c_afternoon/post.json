@@ -1,0 +1,18 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "slide_01.png",
+  "slide_02.png",
+  "slide_03.png",
+  "slide_04.png",
+  "slide_05.png",
+  "slide_06.png",
+  "slide_07.png"
+ ],
+ "caption": "Remove any background. Free, offline, on your own computer. Save this.\n\nRUN YOUR OWN AI: rembg\nAn open source background remover on GitHub (danielgatis/rembg): MIT license, about 25.3k stars. The AI models download once, then run on your own machine. A normal CPU is enough; a GPU just makes it faster.\n\nStep 1: install (needs Python 3.11 to 3.13)\npip install \"rembg[cpu,cli]\"\n\nStep 2: one photo\nrembg i photo.jpg photo_cut.png\nYou get a PNG with a see-through background.\n\nStep 3: a whole folder\nrembg p input_folder output_folder\n\nPick a model with -m. There are models for people, clothes, anime and general objects.\n\nThe honest fine print:\n- The rembg code is MIT, but the model weights have their own licenses, separate from rembg's.\n- The default model (bria-rmbg) needs a paid agreement for commercial use. For client or shop work, pick a model whose license fits.\n- Two optional backends, withoutbg and atlascloud, are cloud APIs that upload your images to their servers. Skip them if you want everything to stay offline.\n\nChecked Dec 7, 2026 on the rembg GitHub page.\n\nNo \"comment for the link\". Search \"danielgatis rembg\" on GitHub.\n\nSend this to the friend who still pays to remove backgrounds. Save it and follow @thetop1percent.ai for daily 1% edges.\n\n#runyourownai #opensource #aitools #productphotography #freetools",
+ "publish_after": "2026-12-07T13:23:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
