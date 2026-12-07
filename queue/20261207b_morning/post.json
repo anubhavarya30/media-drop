@@ -1,0 +1,18 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "slide_01.png",
+  "slide_02.png",
+  "slide_03.png",
+  "slide_04.png",
+  "slide_05.png",
+  "slide_06.png",
+  "slide_07.png"
+ ],
+ "caption": "Want to build with AI? Watch these first. 4 free picks, from the people who make the tools. Save this.\n\n01 BIG PICTURE: \"Andrej Karpathy: Software Is Changing (Again)\"\nY Combinator's official upload of his AI Startup School keynote, about 40 min. Why \"Software 3.0\" means programming computers in plain English, and what that changes for builders.\n\n02 FIRST BUILD: \"Claude Code in Action\" (Anthropic Academy)\nFree on Anthropic's course site, about 3 hours. Using an AI coding agent in your terminal: setup, large edits across many files, debugging what it writes.\n\n03 BUILD AGENTS: \"Agentic AI\" by Andrew Ng (DeepLearning.AI)\nAbout 10 hours, taught in plain Python, no framework: reflection, tool use, planning and multi-agent workflows. The lessons are free to take; the certificate and graded work need a paid plan. Basic Python helps.\n\n04 LEARN BY DOING: \"5-Day AI Agents Intensive\" (Google x Kaggle)\nNow a free, self-paced Kaggle Learn Guide. Each day pairs a whitepaper with hands-on notebooks, from your first agent to deploying one.\n\nStart with 01 tonight, then pick 02 if you code or 04 if you want to tinker.\n\nChecked Dec 7, 2026 on each official page.\n\nNo \"comment for the list\". The full list is right here.\n\nSend this to the friend who keeps saying they'll learn to build with AI. Save it and follow @thetop1percent.ai for daily 1% edges.\n\n#buildwithai #aitools #learnai #claudeai #aiagents",
+ "publish_after": "2026-12-07T07:37:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
