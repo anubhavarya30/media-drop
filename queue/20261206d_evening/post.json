@@ -1,0 +1,12 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "This week in AI, in 30 seconds. Two stories worth knowing. Save this.\n\n1) AI found a crack in tomorrow's encryption\nAnthropic says unreleased Claude models helped find a theoretical weakness in the math behind ML-KEM and ML-DSA, two post-quantum encryption standards. It is not a practical break today; experts say exploiting it would need machines far beyond anything that exists. But US security agencies and companies including Amazon, Apple, Google, Microsoft and OpenAI urged organisations to speed up the switch to post-quantum cryptography.\nSources: Anthropic, Al Jazeera, Defense One, Dark Reading.\n\n2) YouTube stops paying fully AI songs from subscriptions\nYouTube is rolling out changes so tracks made entirely by AI no longer share in music subscription payouts (they may still earn ad revenue). It is also launching a tool that detects AI copies of a participating artist's singing voice, so the artist can ask for removal. AI-assisted music stays eligible.\nSources: YouTube blog, Axios.\n\nThe 1% take: AI is now strong enough to stress-test the systems we trust, and platforms are deciding what human work is worth. Learn the tools, keep the human part.\n\nWhich one matters more to you? Tell me below.\n\nFollow @thetop1percent.ai for daily 1% edges.\n\n#ainews #artificialintelligence #cybersecurity #aimusic #techweekly",
+ "publish_after": "2026-12-06T19:13:00-06:00",
+ "story_after": true
+}
