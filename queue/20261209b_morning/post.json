@@ -1,0 +1,18 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "slide_01.png",
+  "slide_02.png",
+  "slide_03.png",
+  "slide_04.png",
+  "slide_05.png",
+  "slide_06.png",
+  "slide_07.png"
+ ],
+ "caption": "Your chats may be training AI. Here's where to turn it off. Save this and do it in 2 minutes.\n\n01 CHATGPT\nSettings > Data controls > Improve the model for everyone > off.\nOn Free, Plus and Pro it's on by default. Your chats stay in your history; new ones just aren't used for training. The setting follows your account on web and phone.\n\n02 CLAUDE\nSettings > Privacy > turn off the \"Help improve Claude\" toggle.\nNew chats and coding sessions then aren't used for training. Incognito chats are never used. Note: chats flagged by safety systems may still be used for safety work.\n\n03 GEMINI\nSettings & help > Activity > Turn off (or Turn off and delete activity). It's on by default for adults.\nThe trade-off: turning off Keep Activity also stops saving your chat history, and chats are still kept up to 72 hours to run the service. Google has said a separate \"keep history, no training\" control is rolling out, so check your Activity page.\n\n04 LINKEDIN\nSettings & Privacy > Data privacy > Data for Generative AI Improvement > off.\nIt stops future use; data already used before you switched it off can't be pulled back.\n\nWork or school accounts (ChatGPT Business, Claude for Work, Workspace) follow your organisation's rules instead.\n\nChecked Dec 9, 2026 in each company's help and privacy pages.\n\nNo \"comment for the link\". Every path is right here.\n\nSend this to the friend who tells AI everything. Follow @thetop1percent.ai for daily 1% edges.\n\n#aiprivacy #chatgpt #claudeai #gemini #privacytips",
+ "publish_after": "2026-12-09T07:37:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
