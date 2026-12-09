@@ -1,0 +1,18 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "slide_01.png",
+  "slide_02.png",
+  "slide_03.png",
+  "slide_04.png",
+  "slide_05.png",
+  "slide_06.png",
+  "slide_07.png"
+ ],
+ "caption": "FACT OR HYPE: \"Seedance 2.5 is no longer the #1 video model.\" A sponsored post made the rounds this week. We checked all 5 claims.\n\n01 It's a real Alibaba model: FACT\nHappyWan launched December 7, 2026, from Alibaba's unified Wan and HappyHorse video teams. It makes up to 45 seconds in one pass.\n\n02 It was the mystery \"Black Falcon\": FACT\nBefore launch it topped Higgsfield's blind video arena under that codename; the HappyWan account confirmed it.\n\n03 It beats Seedance 2.5: PARTLY\nOn launch day it led Higgsfield's arena at about 1194 vs 1135 Elo. Those are real blind votes, but it's the arena of the same platform that sponsored the post. Independent boards like Artificial Analysis are the next thing to watch.\n\n04 About 40% of the price: FACT (at list rates)\nOn Higgsfield it listed at 33.75 credits per generation vs 80 for Seedance 2.5, about 42%. On fal, 720p lists around $0.10 per second vs roughly $0.47 for Seedance 2.5. Prices and launch discounts change, so check before you buy.\n\n05 \"Exclusively\" on Higgsfield: HYPE\nIt launched the same day on Alibaba Cloud Model Studio, fal, Runway and other platforms.\n\nVerdict: a genuinely strong, cheaper model, wrapped in sponsored marketing.\n\nHow to read AI video hype:\n1) Look for #partner or \"paid partnership\". Sponsored posts sell the platform.\n2) Whose leaderboard? Prefer independent ones.\n3) Compare published per-second prices at the same resolution.\n4) Run the same prompt on both yourself.\n\nChecked Dec 9, 2026 against launch coverage, platform price lists and arena results.\n\nNo \"comment for the link\". Everything is right here.\n\nSend this to the friend who believes every BREAKING post. Follow @thetop1percent.ai for daily 1% edges.\n\n#aivideo #factorhype #seedance #alibaba #aitools",
+ "publish_after": "2026-12-09T13:23:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
