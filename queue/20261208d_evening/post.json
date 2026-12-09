@@ -1,0 +1,12 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "Google's cloud GPUs, from your terminal. Save this for your next AI project.\n\nGoogle announced the official Colab CLI on June 5, 2026. It connects your terminal to Colab runtimes, so you can rent a CPU, GPU or TPU and run your own code on it without opening a notebook.\n\nRepo: github.com/googlecolab/google-colab-cli (Apache 2.0, Linux and macOS only)\n\n1) Install\npip install google-colab-cli\n(or: uv tool install google-colab-cli)\n\n2) Get a machine\ncolab new --gpu T4\n\n3) Run your script on it\ncolab exec train.py\n\n4) Bring the results home\ncolab download\n\nBonus: it works with terminal AI agents like Claude Code and Codex.\n\nThe honest fine print: Colab's free tier usually gets a T4 GPU, with usage limits. Premium GPUs like the A100 or H100 use paid compute units (Pay As You Go, Colab Pro or Pro+), and they burn units faster. Run colab usage to see your balance before a big job.\n\nChecked Dec 8, 2026 on Google's developer blog, the GitHub repo and Colab's FAQ.\n\nNo \"comment for the link\". Every command is right here.\n\nSend this to the friend training AI on a laptop. Follow @thetop1percent.ai for daily 1% edges.\n\n#googlecolab #machinelearning #aitools #python #gpu",
+ "publish_after": "2026-12-08T19:13:00-06:00",
+ "story_after": true
+}
