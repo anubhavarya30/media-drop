@@ -1,0 +1,12 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "Midnight Tip #19: give AI 3 examples, not 1 rule. Save this.\n\nRules like \"make it catchy\" or \"keep it professional\" leave the AI guessing what you mean. Examples show it.\n\nAnthropic's own prompting best practices call examples one of the most reliable ways to steer the format, tone and structure of an answer, and recommend 3 to 5 for best results. Make them relevant to your task, different from each other, and clearly separated from your instructions.\n\nTry this tonight:\nWrite 5 subject lines for my newsletter in this style:\n<example>Your Monday, minus the busywork</example>\n<example>3 tools I stopped paying for</example>\n<example>The 10-minute habit that saves my week</example>\n\nBonus from the same guide: ask the AI to check your examples for variety, or to write more like them.\n\nChecked Dec 9, 2026 in Anthropic's prompting best practices.\n\nNo \"comment for the link\". Everything is right here.\n\nSend this to the friend who keeps rewriting the same prompt. Follow @thetop1percent.ai for a new Midnight Tip every night.\n\n#midnighttip #promptengineering #claudeai #chatgpttips #aitips",
+ "publish_after": "2026-12-10T00:00:00-06:00",
+ "story_after": true
+}
