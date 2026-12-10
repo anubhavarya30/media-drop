@@ -4,6 +4,11 @@ on:
     paths: ["queue/**", "replies/**"]
   schedule:
     - cron: "*/10 * * * *"
+    # watchdog passes ~45 min after each slot (UTC; slots are 00:00, 07:37, 13:23, 19:13 Central)
+    - cron: "45 6 * * *"
+    - cron: "22 14 * * *"
+    - cron: "8 20 * * *"
+    - cron: "58 1 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -11,6 +16,8 @@ on:
         default: run
 permissions:
   contents: write
+  issues: write
+  actions: write
 concurrency:
   group: publish
   cancel-in-progress: false
@@ -27,6 +34,7 @@ jobs:
       - run: pip install -q requests pillow
       - name: publish
         env:
+          GH_TOKEN: ${{ github.token }}
           IG_TOKEN_TOP1: ${{ secrets.IG_TOKEN_TOP1 }}
           IG_TOKEN_BADDIE: ${{ secrets.IG_TOKEN_BADDIE }}
           IG_TOKEN_ABU: ${{ secrets.IG_TOKEN_ABU }}
@@ -44,3 +52,15 @@ jobs:
           git diff --cached --quiet || git commit -m "publish run $(date -u +%FT%TZ)"
           git pull --rebase -q || true
           git push || true
+      - name: auto-retry later
+        # if a failed post is waiting on its backoff and this run is ending, start a fresh run to pick it up
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pending=$(find queue -name retry_after 2>/dev/null | head -1)
+          if [ -n "$pending" ]; then
+            echo "pending retry: $pending, re-dispatching in 4 min"
+            sleep 240
+            gh workflow run publish.yml -f mode=run || true
+          fi

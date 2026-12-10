@@ -12,7 +12,9 @@ post.json = {
   "story_after": true                # optional; also share the cover / first image to Stories
 }
 After a post goes live: done/<id>/result.json gets the permalink and the media files are removed.
-Failures are written to queue/<id>/error.txt and retried on the next run (max 3 tries).
+Failures are written to queue/<id>/error.txt and retried automatically with backoff (5/10/20/30/45 min, up to 6 tries;
+from try 3 images are re-encoded smaller). Hosts are verified before Instagram sees them; the last-resort host is this
+public repo on raw.githubusercontent.com. After 6 failures a GitHub issue is opened (GitHub emails the owner).
 """
 import datetime as dt, json, os, pathlib, sys, time
 import requests
@@ -89,14 +91,50 @@ def _uguu(path):
     return r.json()["files"][0]["url"]
 
 
-HOSTS = [_freeimage, _tmpfiles, _litterbox, _catbox]
+def _github_raw(path):
+    """Last resort: this repo is public, so commit the file and serve it from raw.githubusercontent.com."""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        raise RuntimeError("github raw host only inside Actions")
+    import subprocess
+    sh = lambda c: subprocess.run(c, shell=True, cwd=ROOT, capture_output=True, text=True)
+    rel = pathlib.Path(path).resolve().relative_to(ROOT.resolve())
+    sh('git config user.name publisher && git config user.email publisher@users.noreply.github.com')
+    sh(f'git add -f "{rel}" && git commit -qm "media for upload"')
+    for _ in range(3):
+        sh("git pull --rebase -q")
+        if sh("git push -q").returncode == 0:
+            break
+        time.sleep(5)
+    sha = sh("git rev-parse HEAD").stdout.strip()
+    repo = os.environ.get("GITHUB_REPOSITORY", "anubhavarya30/media-drop")
+    return f"https://raw.githubusercontent.com/{repo}/{sha}/{rel.as_posix()}"
+
+
+HOSTS = [_freeimage, _tmpfiles, _catbox, _litterbox, _uguu, _github_raw]
+MAGIC = {".jpg": b"\xff\xd8\xff", ".jpeg": b"\xff\xd8\xff", ".mp4": None, ".mov": None}
+
+
+def verify_url(u, path):
+    """Fetch the URL the way Instagram's crawler would; reject hosts that serve HTML, redirects to pages or the wrong bytes."""
+    want = MAGIC.get(pathlib.Path(path).suffix.lower())
+    r = requests.get(u, headers={"User-Agent": "facebookexternalhit/1.1"}, timeout=60, stream=True)
+    head = next(r.iter_content(4096), b"")
+    r.close()
+    ctype = r.headers.get("content-type", "")
+    if r.status_code != 200:
+        raise RuntimeError(f"url check {r.status_code}")
+    if "html" in ctype or "text/" in ctype:
+        raise RuntimeError(f"url serves {ctype}, not media")
+    if want and not head.startswith(want):
+        raise RuntimeError(f"url bytes are not JPEG ({ctype})")
+    return u
 
 
 def public_urls(path):
-    """Yield public URLs for a file, one host at a time (Instagram rejects some hosts)."""
+    """Yield verified public URLs for a file, one host at a time (Instagram rejects some hosts)."""
     for h in HOSTS:
         try:
-            yield h(path)
+            yield verify_url(h(path), path)
         except Exception as e:
             log("host failed:", h.__name__, str(e)[:150])
 
@@ -107,15 +145,29 @@ def temp_url(path):
     raise RuntimeError("temp hosting failed on every host")
 
 
+JPEG_PASS = 0  # raised by auto-recovery to re-encode smaller/safer
+
+
+def set_jpeg_pass(n):
+    global JPEG_PASS
+    JPEG_PASS = n
+
+
 def as_jpeg(path):
-    """Instagram's API only takes JPEG images."""
+    """Instagram's API only takes JPEG. Always re-encode: baseline, sRGB, no metadata, <= 1440 px wide, < 8 MB."""
     path = pathlib.Path(path)
-    if path.suffix.lower() in (".jpg", ".jpeg"):
-        return path
     from PIL import Image
-    out = path.with_suffix(".jpg")
-    Image.open(path).convert("RGB").save(out, "JPEG", quality=95)
-    return out
+    out = path.with_name(path.stem + "_ig.jpg")
+    im = Image.open(path).convert("RGB")
+    maxw = 1440 if JPEG_PASS == 0 else 1080
+    if im.width > maxw:
+        im = im.resize((maxw, round(im.height * maxw / im.width)), Image.LANCZOS)
+    q = 92 if JPEG_PASS == 0 else 85
+    while True:
+        im.save(out, "JPEG", quality=q, optimize=True, progressive=False)
+        if out.stat().st_size < 7_500_000 or q <= 60:
+            return out
+        q -= 8
 
 
 def g_post(host, path, token, **params):
@@ -303,10 +355,13 @@ def next_wait():
     state = json.loads(state_p.read_text()) if state_p.exists() else {}
     best = None
     for item in (ROOT / "queue").glob("*/post.json"):
-        if (item.parent / "tries").exists() and int((item.parent / "tries").read_text()) >= 3:
+        if (item.parent / "tries").exists() and int((item.parent / "tries").read_text()) >= MAX_TRIES:
             continue
         post = json.loads(item.read_text())
         t = dt.datetime.fromisoformat(post["publish_after"]) if post.get("publish_after") else now
+        ra = item.parent / "retry_after"
+        if ra.exists():
+            t = max(t, dt.datetime.fromisoformat(ra.read_text().strip()))
         last = state.get(post["account"])
         if last:
             t = max(t, dt.datetime.fromisoformat(last) + dt.timedelta(minutes=MIN_GAP_MIN))
@@ -318,6 +373,25 @@ def next_wait():
 
 
 WAIT_MAX_MIN = 55
+MAX_TRIES = 6
+BACKOFF_MIN = [5, 10, 20, 30, 45]
+
+
+def alert(title, body):
+    """Open (or comment on) a GitHub issue so a person hears about it; GitHub emails the repo owner."""
+    log("ALERT", title)
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    import subprocess
+    try:
+        found = subprocess.run(["gh", "issue", "list", "--state", "open", "--search", title, "--json", "number", "-q", ".[0].number"],
+                               cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        if found:
+            subprocess.run(["gh", "issue", "comment", found, "--body", body], cwd=ROOT)
+        else:
+            subprocess.run(["gh", "issue", "create", "--title", title, "--body", body], cwd=ROOT)
+    except Exception as e:
+        log("alert failed:", e)
 
 
 def main():
@@ -329,6 +403,45 @@ def main():
             break
         log(f"next post due in {int(w)} s, waiting")
         time.sleep(w)
+
+
+SLOTS = {"a_midnight": (0, 0), "b_morning": (7, 37), "c_afternoon": (13, 23), "d_evening": (19, 13)}
+GRACE_MIN = 40
+
+
+def watchdog():
+    """If a slot's time passed GRACE_MIN ago and nothing was posted or queued for it, fill it from backup/ and alert."""
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo("America/Chicago")
+    now = dt.datetime.now(tz)
+    done = {p.name for p in (ROOT / "done").iterdir()} if (ROOT / "done").exists() else set()
+    queued = {p.name for p in (ROOT / "queue").iterdir() if (p / "post.json").exists()} if (ROOT / "queue").exists() else set()
+    for day in (now.date() - dt.timedelta(days=1), now.date()):
+        for slot, (h, m) in SLOTS.items():
+            due = dt.datetime(day.year, day.month, day.day, h, m, tzinfo=tz)
+            late = (now - due).total_seconds() / 60
+            if not (GRACE_MIN <= late <= 6 * 60):
+                continue
+            key = day.strftime("%Y%m%d") + slot
+            if key in done or key in queued:
+                continue
+            backups = sorted(p for p in (ROOT / "backup").iterdir() if (p / "post.json").exists()) if (ROOT / "backup").exists() else []
+            # a reel slot prefers a backup reel, a carousel slot a backup carousel
+            want = "REEL" if slot in ("a_midnight", "d_evening") else "CAROUSEL"
+            pick = next((b for b in backups if json.loads((b / "post.json").read_text()).get("type", "").upper() == want), None) \
+                or (backups[0] if backups else None)
+            if pick is None:
+                alert(f"Missed slot {key}", f"Nothing was queued for {key} (due {due.isoformat()}) and the backup pool is empty.")
+                continue
+            dest = ROOT / "queue" / key
+            pick.rename(dest)
+            post = json.loads((dest / "post.json").read_text())
+            post["publish_after"] = dt.datetime.now(dt.timezone.utc).isoformat()
+            (dest / "post.json").write_text(json.dumps(post, indent=1))
+            log(f"WATCHDOG: {key} was empty, filled from backup {pick.name}")
+            alert(f"Slot {key} filled from backup", f"Nothing was queued for {key}, so the publisher posted backup `{pick.name}`. "
+                  f"{len(backups) - 1} backups left.")
+            queued.add(key)
 
 
 def sync_repo():
@@ -360,6 +473,10 @@ def already_done(name):
 
 def main_once():
     sync_repo()
+    try:
+        watchdog()
+    except Exception as e:
+        log("watchdog error:", e)
     now = dt.datetime.now(dt.timezone.utc)
     state_p = ROOT / "state.json"
     state = json.loads(state_p.read_text()) if state_p.exists() else {}
@@ -376,8 +493,12 @@ def main_once():
             log(f"{item.name}: waiting, last {acct} post was under {MIN_GAP_MIN} min ago")
             continue
         tries = int((item / "tries").read_text()) if (item / "tries").exists() else 0
-        if tries >= 3:
+        if tries >= MAX_TRIES:
             continue
+        ra = item / "retry_after"
+        if ra.exists() and dt.datetime.fromisoformat(ra.read_text().strip()) > now:
+            continue
+        set_jpeg_pass(1 if tries >= 2 else 0)
         sync_repo()
         if already_done(item.name) or not (item / "post.json").exists():
             log(item.name, "already posted by another run, skipping")
@@ -387,10 +508,21 @@ def main_once():
             res = publish(item, post)
         except Exception as e:
             log("FAILED", item.name, e)
-            (item / "tries").write_text(str(tries + 1))
-            (item / "error.txt").write_text(f"{now.isoformat()} {e}\n")
+            tries += 1
+            (item / "tries").write_text(str(tries))
+            with open(item / "error.txt", "a") as ef:
+                ef.write(f"{now.isoformat()} try {tries}: {e}\n")
+            if tries < MAX_TRIES:
+                back = BACKOFF_MIN[min(tries - 1, len(BACKOFF_MIN) - 1)]
+                (item / "retry_after").write_text((now + dt.timedelta(minutes=back)).isoformat())
+                log(f"auto-retry {item.name} in {back} min (try {tries + 1} of {MAX_TRIES})")
+            else:
+                (item / "retry_after").unlink(missing_ok=True)
+                alert(f"Post {item.name} failed {MAX_TRIES} times", (item / "error.txt").read_text()[-3000:])
             done_any = True
             continue
+        if tries:
+            res["recovered_after_tries"] = tries
         dest = ROOT / "done" / item.name
         dest.mkdir(parents=True, exist_ok=True)
         (dest / "post.json").write_text(json.dumps(post, indent=1))
