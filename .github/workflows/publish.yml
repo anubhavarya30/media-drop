@@ -4,6 +4,11 @@ on:
     paths: ["queue/**", "replies/**"]
   schedule:
     - cron: "*/10 * * * *"
+    # pre-slot runs: start ~35-50 min before each slot and wait for it (a late cron still posts right away)
+    - cron: "15 5 * * *"
+    - cron: "50 12 * * *"
+    - cron: "40 18 * * *"
+    - cron: "30 0 * * *"
     # watchdog passes ~45 min after each slot (UTC; slots are 00:00, 07:37, 13:23, 19:13 Central)
     - cron: "45 6 * * *"
     - cron: "22 14 * * *"
