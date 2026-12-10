@@ -35,10 +35,11 @@ jobs:
       - name: publish
         env:
           GH_TOKEN: ${{ github.token }}
+          FORCE_HOST: ${{ github.event.inputs.mode == 'dryrun-raw' && '_github_raw' || '' }}
           IG_TOKEN_TOP1: ${{ secrets.IG_TOKEN_TOP1 }}
           IG_TOKEN_BADDIE: ${{ secrets.IG_TOKEN_BADDIE }}
           IG_TOKEN_ABU: ${{ secrets.IG_TOKEN_ABU }}
-        run: python publish.py ${{ github.event.inputs.mode != 'run' && github.event.inputs.mode || '' }}
+        run: python publish.py ${{ github.event.inputs.mode == 'dryrun-raw' && 'dryrun' || (github.event.inputs.mode != 'run' && github.event.inputs.mode || '') }}
       - name: comments
         if: github.event.inputs.mode == '' || github.event.inputs.mode == 'run' || github.event.inputs.mode == null
         env:

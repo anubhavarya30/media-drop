@@ -111,6 +111,8 @@ def _github_raw(path):
 
 
 HOSTS = [_freeimage, _tmpfiles, _catbox, _litterbox, _uguu, _github_raw]
+if os.environ.get("FORCE_HOST"):  # testing: e.g. FORCE_HOST=_github_raw
+    HOSTS = [h for h in HOSTS if h.__name__ == os.environ["FORCE_HOST"]]
 MAGIC = {".jpg": b"\xff\xd8\xff", ".jpeg": b"\xff\xd8\xff", ".mp4": None, ".mov": None}
 
 
@@ -543,10 +545,12 @@ def main_once():
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "probe":
         from PIL import Image
-        Image.new("RGB", (1080, 1350), (20, 20, 20)).save("/tmp/p.jpg", "JPEG")
+        pj = ROOT / "test" / "probe.jpg"
+        pj.parent.mkdir(exist_ok=True)
+        Image.new("RGB", (1080, 1350), (20, 20, 20)).save(pj, "JPEG")
         for h in HOSTS:
             try:
-                u = h("/tmp/p.jpg")
+                u = h(str(pj))
                 r = requests.get(u, headers={"User-Agent": "facebookexternalhit/1.1"}, timeout=60)
                 line = f"{h.__name__} {u} {r.status_code} {r.headers.get('content-type')} {len(r.content)}"
             except Exception as e:
