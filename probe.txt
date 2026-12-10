@@ -1,0 +1,9 @@
+_freeimage https://iili.io/oIuioQ9.jpg 200 image/jpeg 23747
+_tmpfiles ERR 'data'
+_catbox ERR catbox 412 Invalid uploader
+_litterbox ERR litterbox 412 <html>
+<head><title>412 Precondition Failed</title></head>
+<body>
+<center><h1>412 Precondition Fa
+_uguu ERR HTTPSConnectionPool(host='uguu.se', port=443): Max retries exceeded with url: /upload (Caused by NameResolutionError("HTTPSConnection(host='uguu.se', port=443): Failed to resolve 'uguu.se' ([Errno -3]
+_github_raw ERR '/tmp/p.jpg' is not in the subpath of '/home/runner/work/media-drop/media-drop'
