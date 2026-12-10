@@ -1,0 +1,19 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "slide_01.png",
+  "slide_02.png",
+  "slide_03.png",
+  "slide_04.png",
+  "slide_05.png",
+  "slide_06.png",
+  "slide_07.png",
+  "slide_08.png"
+ ],
+ "caption": "PDF eating your AI limit? Convert it to clean text first. Free.\n\nClaude's own Help Center lists file attachment size as one of the things that affect your usage limit. So send AI a light text file, not the whole heavy PDF.\n\nThe free tool: Docling (open source, MIT license, started at IBM Research, runs on your own computer).\n\nHow to use it:\n1. Install once (needs Python 3.10 or newer, works on Mac, Windows and Linux):\npip install docling\n2. Convert your file:\ndocling report.pdf\nIt saves report.md (Markdown) in the same folder. Want plain text or JSON instead? Add --to text or --to json.\n3. Attach report.md to your chat and ask your question.\n\nIt keeps tables and reading order, and has OCR for scanned pages. It also reads Word, PowerPoint, Excel and HTML files.\n\nHonest warning: text can't carry pictures. If a chart or photo matters, upload that page as an image too, and check your tables before you send.\n\nNo \"comment for the link\". Everything you need is right here. Save it for your next long PDF.\n\nSend this to the friend who keeps hitting the AI limit.\n\n#docling #opensourceai #localai #aitools #claudeai",
+ "publish_after": "2026-12-10T13:23:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
