@@ -1,0 +1,12 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "Your reels can make themselves. You just approve. The free 4-step machine, every tool named. Save this.\n\n01 SCRIPT\nAny AI chat writes it: a short hook, 4 facts and where each one comes from. Ask for sources, then check them.\n\n02 VOICE\nKokoro is a free, open source text-to-speech model (Apache 2.0) that runs on your own computer. No API key, no per-minute fees.\npip install kokoro-onnx\n\n03 CAPTIONS\nOpenAI's open source Whisper (MIT) gives a timestamp for every word; FFmpeg burns the captions into the video. Both are free and work offline.\nwhisper voice.wav --word_timestamps True\n\n04 YOU APPROVE\nA human checks every fact and every frame before anything posts. The machine drafts; you decide.\nThen schedule it with Instagram's built-in scheduler, or, for business and creator accounts, Instagram's official Content Publishing API.\n\nThe honest part: the setup takes an afternoon and some comfort with a terminal. After that, each reel is a script plus a final check.\n\nChecked Dec 9, 2026: Kokoro's model card (Apache 2.0) and Meta's Instagram Content Publishing docs.\n\nNo \"comment for the link\". Every tool is named right here.\n\nSend this to the creator still editing reels by hand. Follow @thetop1percent.ai for daily 1% edges.\n\n#aitools #contentcreation #reelsediting #automation #opensource",
+ "publish_after": "2026-12-09T19:13:00-06:00",
+ "story_after": true
+}
