@@ -1,0 +1,1 @@
+Evergreen backup posts. The publisher's watchdog moves one into queue/ only when a slot is still empty 40 min after its time, then opens a GitHub issue. Keep at least 2 here (1 carousel, 1 reel). No dated facts in these.
