@@ -62,5 +62,5 @@ jobs:
           if [ -n "$pending" ]; then
             echo "pending retry: $pending, re-dispatching in 4 min"
             sleep 240
-            gh workflow run publish.yml -f mode=run || true
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/publish.yml/dispatches" -f ref=main -f "inputs[mode]=run" || true
           fi

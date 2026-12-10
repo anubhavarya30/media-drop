@@ -383,13 +383,14 @@ def alert(title, body):
     if not os.environ.get("GITHUB_ACTIONS"):
         return
     import subprocess
+    repo = os.environ.get("GITHUB_REPOSITORY", "anubhavarya30/media-drop")
     try:
-        found = subprocess.run(["gh", "issue", "list", "--state", "open", "--search", title, "--json", "number", "-q", ".[0].number"],
-                               cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        r = subprocess.run(["gh", "api", f"repos/{repo}/issues?state=open&per_page=100"], cwd=ROOT, capture_output=True, text=True)
+        found = next((i["number"] for i in json.loads(r.stdout or "[]") if i.get("title") == title), None)
         if found:
-            subprocess.run(["gh", "issue", "comment", found, "--body", body], cwd=ROOT)
+            subprocess.run(["gh", "api", f"repos/{repo}/issues/{found}/comments", "-f", f"body={body}"], cwd=ROOT, capture_output=True)
         else:
-            subprocess.run(["gh", "issue", "create", "--title", title, "--body", body], cwd=ROOT)
+            subprocess.run(["gh", "api", f"repos/{repo}/issues", "-f", f"title={title}", "-f", f"body={body}"], cwd=ROOT, capture_output=True)
     except Exception as e:
         log("alert failed:", e)
 
