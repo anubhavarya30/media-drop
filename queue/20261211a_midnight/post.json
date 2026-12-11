@@ -1,0 +1,12 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "Midnight Tip #20: Google's prompt formula has 4 parts. Save this.\n\nGoogle's own Gemini prompting guides name four areas to think about when you write a prompt:\n\n1) PERSONA: the role or expertise you want the AI to use. \"You are a program manager...\"\n2) TASK: what you want done, with a clear verb. Google calls the verb the most important part.\n3) CONTEXT: the details it can't guess. Who it's for, what you already have, what matters.\n4) FORMAT: how you want it back. Bullets, a table, a word limit, a tone.\n\nTry this tonight:\nYou are a career coach. Rewrite my LinkedIn headline for a data analyst moving into product management. I have 3 years of SQL and dashboards. Give me 5 options, each under 120 characters.\n\nYou don't need all four every time. Google says using a few already helps.\n\nChecked Dec 10, 2026 in Google's \"Prompting guide 101\" for Gemini in Workspace.\n\nNo \"comment for the link\". Everything is right here.\n\nSend this to the friend who types one line and hopes. Follow @thetop1percent.ai for a new Midnight Tip every night.\n\n#midnighttip #promptengineering #gemini #chatgpttips #aitips",
+ "publish_after": "2026-12-11T00:00:00-06:00",
+ "story_after": true
+}
