@@ -1,0 +1,12 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "AI detectors: can they really catch ChatGPT? Fact or Hype, tested.\n\nTest 1: OpenAI built its own AI text classifier. By OpenAI's own numbers it correctly caught only 26% of AI written text, wrongly labelled human writing as AI 9% of the time, and was very unreliable on texts under 1,000 characters. OpenAI shut it down on July 20, 2023 for its low rate of accuracy.\n\nTest 2: Vanderbilt University switched off Turnitin's AI detector in August 2023. Turnitin claimed a 1% false positive rate at launch, and Vanderbilt worked out that across the 75,000 papers it submitted in 2022, that could mean about 750 students wrongly flagged. Vanderbilt also pointed to research finding that detectors more often flag non native English writers.\n\nVerdict: HYPE. A detector score is a guess, not proof.\n\nWhat to do if you write your own work:\n\u2022 Keep your drafts and version history (Google Docs and Word both keep one)\n\u2022 Save your notes and outlines\n\u2022 If you get flagged, ask how the score was checked and show your process\n\nSources: OpenAI, \"New AI classifier for indicating AI written text\" (update note, July 20, 2023). Vanderbilt University Brightspace, \"Guidance on AI Detection and Why We're Disabling Turnitin's AI Detector\" (Aug 16, 2023).\n\nNo \"comment for the link\". Everything is right here.\n\nSend this to a student who needs it.\n\n#factorhype #aidetector #chatgpt #studytips #aitools",
+ "publish_after": "2026-12-10T19:13:00-06:00",
+ "story_after": true
+}
