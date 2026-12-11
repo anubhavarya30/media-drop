@@ -1,0 +1,19 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "slide_01.png",
+  "slide_02.png",
+  "slide_03.png",
+  "slide_04.png",
+  "slide_05.png",
+  "slide_06.png",
+  "slide_07.png",
+  "slide_08.png"
+ ],
+ "caption": "Paid apps have free twins. 6 open-source ones, with the real links, the license and how hard each is to set up. Save this before your next subscription.\n\n01 ElevenLabs \u2192 Kokoro\nText-to-speech, runs on a normal laptop CPU.\ngithub.com/hexgrad/kokoro\nLicense: Apache 2.0 \u00b7 Setup: needs Python (pip install kokoro)\n\n02 After Effects \u2192 Motion Canvas\nAnimated explainer videos written in code, with a live preview editor.\ngithub.com/motion-canvas/motion-canvas\nLicense: MIT \u00b7 Setup: needs Node.js\n\n03 Otter \u2192 Meetily\nMeeting transcripts and summaries that stay on your computer.\ngithub.com/Zackriya-Solutions/meetily\nLicense: MIT \u00b7 Setup: one-click app (macOS, Windows). A paid Pro tier exists; the core app is free.\n\n04 Jira / ClickUp \u2192 Plane\nIssues, sprints and docs for a team.\ngithub.com/makeplane/plane\nLicense: AGPL-3.0 \u00b7 Setup: free cloud account, or self-host with Docker\n\n05 Intercom / Zendesk \u2192 Chatwoot\nOne shared inbox for website chat, email, Instagram, WhatsApp and more.\ngithub.com/chatwoot/chatwoot\nLicense: MIT (except the enterprise folder) \u00b7 Setup: Docker on a small server\n\n06 Premiere / CapCut \u2192 Kdenlive\nFull multi-track video editor, no watermark.\ngithub.com/KDE/kdenlive (kdenlive.org)\nLicense: GPL-3.0 \u00b7 Setup: one-click app (Windows, macOS, Linux)\n\nLicenses and links checked on each repo today. We haven't tested every feature for you, so try them before you cancel anything.\n\nNo \"comment for the link\". Everything is right here.\n\n#opensource #github #freetools #ai #productivity #aitools",
+ "publish_after": "2026-12-11T13:23:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
