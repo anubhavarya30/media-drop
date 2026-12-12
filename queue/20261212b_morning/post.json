@@ -1,0 +1,19 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "slide_01.png",
+  "slide_02.png",
+  "slide_03.png",
+  "slide_04.png",
+  "slide_05.png",
+  "slide_06.png",
+  "slide_07.png",
+  "slide_08.png"
+ ],
+ "caption": "6 hidden features in ChatGPT and Claude most people never open. Each one checked on OpenAI's and Anthropic's help pages today.\n\nChatGPT\n1. Projects: keep chats, files and instructions for one goal together. Free plan included, up to 5 files per project.\n2. Branch in new chat: hover any message \u2192 More actions \u2192 Branch in new chat. Explore a tangent and the original chat stays as it was.\n3. Temporary chat: stays out of your history, creates no new memories and isn't used to train models while it's temporary. OpenAI may keep a copy up to 30 days for safety.\n4. Sources: when Memory shapes an answer, Sources can show which past chat or saved memory it used. Review and delete anything you don't want kept.\n\nClaude\n5. Incognito chat: tap the ghost icon on a new chat. Not saved to history or memory, not used for training. Free plan included. Not available inside Projects, and it can't be saved later.\n6. The Learning skill: Customize \u2192 Skills \u2192 + \u2192 Browse skills \u2192 search \"Learning\". Claude teaches step by step instead of just giving the answer. Claude's custom styles are moving to Skills too.\n\nMenus can look slightly different on mobile and change often.\n\nNo \"comment for the link\". Everything is right here.\n\n#chatgpt #claude #aitips #ai #productivity #aitools",
+ "publish_after": "2026-12-12T07:37:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
