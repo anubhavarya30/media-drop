@@ -1,0 +1,13 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "Midnight Tip #21: AI does the minimum unless you ask for more. Save this.\n\nA vague prompt gets a basic answer. Newer AI models follow your words closely, so they won't guess that you wanted the full version.\n\nAnthropic's own prompting guide says it plainly: if you want \"above and beyond\" behavior, ask for it explicitly instead of hoping the model infers it. Their example prompt literally says \"Go beyond the basics.\"\n\nTry this tonight:\nPlan a 3-day trip to Chicago for two people on a mid budget. Go beyond the basics: include a day-by-day plan, food spots near each stop, rainy-day backups, and what to book ahead.\n\nThe upgrade is the second sentence. Name the extras you want: examples, edge cases, next steps, a checklist.\n\nChecked Dec 11, 2026 in Anthropic's \"Prompting best practices\" docs for Claude.\n\nNo \"comment for the link\". Everything is right here.\n\n#ai #claude #chatgpt #promptengineering #aitips #midnighttip",
+ "publish_after": "2026-12-12T00:00:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
