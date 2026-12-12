@@ -1,0 +1,19 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "slide_01.png",
+  "slide_02.png",
+  "slide_03.png",
+  "slide_04.png",
+  "slide_05.png",
+  "slide_06.png",
+  "slide_07.png",
+  "slide_08.png"
+ ],
+ "caption": "Blurry photo? Sharpen it free, offline. Run your own AI, part 4: Upscayl.\n\nWhat it is: a free, open-source desktop app that enlarges and sharpens images with AI models (Real-ESRGAN based), running on your own computer's graphics card.\ngithub.com/upscayl/upscayl \u00b7 License: AGPL-3.0 \u00b7 Latest: v2.15 \u00b7 upscayl.org\n\nBefore you install: it needs a Vulkan-compatible GPU. The project itself says many integrated (laptop) GPUs don't work, so check yours.\n\nHow to use it:\n1. Install: Windows .exe or Mac .dmg (macOS 12+) from upscayl.org, Linux via Flathub, AppImage, .deb or .rpm. Mac users can also run: brew install --cask upscayl\n2. Pick a model. Start with the default, then compare High Fidelity, Remacri or UltraSharp on the same photo. More free models live in the upscayl/custom-models repo.\n3. Drop in a photo (or use Batch Upscayl for a whole folder), choose scale and output folder, hit Upscayl, and let it finish.\n\nFair warning: AI upscaling guesses the missing detail. Great for old photos and thumbnails; check faces and text up close and keep your original. Don't use it for anything that has to be accurate, like evidence or IDs.\n\nChecked on the Upscayl repo today. We haven't tested it on every GPU, so try it before you rely on it.\n\nNo \"comment for the link\". Everything is right here.\n\n#opensource #aitools #photoediting #upscale #freetools #runyourownai",
+ "publish_after": "2026-12-12T13:23:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
