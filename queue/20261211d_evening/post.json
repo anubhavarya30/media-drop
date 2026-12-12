@@ -1,0 +1,13 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "AI may judge you by how you describe yourself. Here's what an MIT study found, and 3 ways to get its best answer anyway.\n\nThe study: researchers at MIT's Center for Constructive Communication gave GPT-4, Claude 3 Opus and Llama 3 the same questions, with and without a short user bio. When the bio said the user had less formal education, lower English proficiency or came from outside the US, answers got less accurate and less truthful. The biggest drop was for users with more than one of those traits.\n\nRefusals went up too: Claude 3 Opus refused about 11% of questions for less-educated non-native English speakers, vs 3.6% with no bio, and sometimes answered in a condescending way.\n\n3 fixes:\n1. Skip self-descriptions that don't change the answer. Just ask the question.\n2. Ask: \"Answer as you would for an expert, then explain it in plain words. List your sources and how sure you are.\"\n3. Check your saved memory and custom instructions. They act like a bio in every chat.\n\nFair warning: these were 2024 models, and the bios were written into the prompts. Newer models weren't tested, so it doesn't prove this happens in every chat.\n\nSource: Poole-Dayan, Roy & Kabbara, \"LLM Targeted Underperformance Disproportionately Impacts Vulnerable Users\", AAAI 2026 (arXiv 2406.17737); MIT News.\n\nNo \"comment for the link\". Everything is right here.\n\n#ai #chatgpt #claude #promptengineering #mit #aitips",
+ "publish_after": "2026-12-11T19:13:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
