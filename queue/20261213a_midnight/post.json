@@ -1,0 +1,13 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "Midnight Tip #22: make AI check its own work before you see it. Save this.\n\nMost people ask once and accept the first answer. Split it into three short prompts instead:\n\n1. \"Write a first draft of [thing].\" Nothing else yet.\n2. \"Here's my checklist: [your criteria, e.g. under 150 words, friendly, includes the deadline, no jargon]. Review your draft against it and list every miss.\"\n3. \"Now rewrite it, fixing every miss you listed.\"\n\nWhy it works: each step gets the model's full attention, and the review step catches what the first pass skipped. The secret is step 2: YOUR checklist. \"Make it better\" gives vague edits; specific criteria give specific fixes.\n\nAnthropic's own prompting docs describe this as a self-correction chain: chain prompts so Claude reviews its own work and then refines it. Checked Dec 12, 2026 in Anthropic's \"Chain complex prompts\" guide.\n\nNo \"comment for the link\". Everything is right here.\n\n#ai #claude #chatgpt #promptengineering #aitips #midnighttip",
+ "publish_after": "2026-12-13T00:00:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
