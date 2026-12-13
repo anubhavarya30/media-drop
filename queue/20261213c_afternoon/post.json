@@ -1,0 +1,19 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "slide_01.png",
+  "slide_02.png",
+  "slide_03.png",
+  "slide_04.png",
+  "slide_05.png",
+  "slide_06.png",
+  "slide_07.png",
+  "slide_08.png"
+ ],
+ "caption": "AI this week, in 6 slides (Dec 7 to 13, 2026). Every story checked against at least 2 sources. New edition every Sunday.\n\n1. GPT-6.3 Astra (Dec 11): OpenAI's new flagship model is rolling out in ChatGPT, pitched at coding, visual design and professional work, with audio and video understanding for some plans. Sources: OpenAI, 9to5Mac.\n\n2. Nano Banana 3 (Dec 8): Google's new image model can now make and edit images right in Google Search, no subscription needed, with layers and transparent backgrounds. Free Gemini app users get it up to a daily limit. Sources: Google blog, Search Engine Roundtable.\n\n3. Claude Duet opens up (Dec 10): Anthropic's proactive work agent left research preview and dropped its waitlist for Pro, Max, Ultra and Team plans in 150+ countries (not yet the EEA, UK or Switzerland). Sources: 9to5Mac, Android Authority.\n\n4. QuickBooks in Claude (Dec 8): Intuit and Anthropic launched a plugin that lets Claude categorize transactions and reconcile QuickBooks Online books, with your approval. All Claude plans, US only; the older connector is being retired. Sources: Claude changelog, Unite.AI.\n\n5. Gemini agent at work (Dec 9): Google began a phased global rollout of its Gemini agent for business accounts, with \"minis\" (small AI co-workers) in preview. A personal version is \"coming soon\", no date. Sources: UC Today, Zeniteq.\n\n6. An AI safety law? (Dec 8): Microsoft asked Congress to pass an AI safety law in the first half of 2027, including government checks on the most advanced models. It's a proposal; no bill or vote yet. Sources: Microsoft's blog, CNBC.\n\nNo \"comment for the link\". Everything is right here.\n\n#ainews #ai #chatgpt #claude #gemini #technews",
+ "publish_after": "2026-12-13T13:23:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
