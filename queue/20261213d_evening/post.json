@@ -1,0 +1,13 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "Fact or hype: \"You need a $2,000 GPU to run AI at home.\" Verdict: mostly HYPE. Here's what we checked today.\n\n1. Local chat: HYPE. Ollama runs models on your CPU when there's no graphics card, just slower. Small models (about 1B to 4B parameters, like llama3.2:3b) are commonly run on about 8 GB of RAM; 7B to 8B models are more comfortable with 16 GB.\nTry: ollama run llama3.2:3b\n\n2. Removing photo backgrounds: HYPE. The open-source tool rembg has an official CPU install, no graphics card needed.\nTry: pip install \"rembg[cpu,cli]\" then rembg i photo.jpg out.png\n\n3. The exception: PARTLY TRUE. Some tools do need a GPU. The photo upscaler Upscayl (our Dec 12 post) needs a Vulkan-compatible graphics card, and big 30B to 70B models want 32 GB or more of memory. Image and video generation models run much faster with a GPU.\n\nBottom line: start small on the computer you already have. Upgrade only if a tool you actually use is too slow. Speed depends on your CPU, RAM and the model size, so test before you buy anything.\n\nSources: Ollama docs and model library, rembg README (github.com/danielgatis/rembg), Upscayl README (github.com/upscayl/upscayl), plus hardware guides from Corsair and others on RAM per model size.\n\nNo \"comment for the link\". Everything is right here.\n\n#factorhype #localai #ollama #opensource #aitools #ai",
+ "publish_after": "2026-12-13T19:13:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
