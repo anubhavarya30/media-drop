@@ -1,0 +1,18 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "slide_01.png",
+  "slide_02.png",
+  "slide_03.png",
+  "slide_04.png",
+  "slide_05.png",
+  "slide_06.png",
+  "slide_07.png"
+ ],
+ "caption": "4 free AI tools that work offline. Save this for your next flight (or anything you'd rather not upload).\n\n1. Ollama: run open AI chat models on your own computer.\ngithub.com/ollama/ollama \u00b7 License: MIT \u00b7 Setup: one installer (Mac, Windows, Linux), then: ollama run llama3.2:3b\nSmall models run on about 8 GB of RAM without a graphics card; bigger ones want more memory.\n\n2. Jan: a ChatGPT-style desktop app that runs models locally, no terminal needed.\ngithub.com/janhq/jan \u00b7 jan.ai \u00b7 License: Apache 2.0 \u00b7 Setup: one-click app (Windows, macOS, Linux)\n\n3. whisper.cpp: turn recordings into text on your own computer (meetings, voice notes, lectures).\ngithub.com/ggml-org/whisper.cpp \u00b7 License: MIT \u00b7 Setup: tech-friendly (build with cmake, download a model like base.en once)\n\n4. Piper: a fast local text-to-speech engine. Paste text, get an audio file.\ngithub.com/OHF-Voice/piper1-gpl \u00b7 License: GPL-3.0 \u00b7 Setup: needs Python (pip install piper-tts) \u00b7 new release Dec 11, 2026\n\nThe offline check: each tool needs internet once to download the app and model. After that, turn Wi-Fi off and test it. Models have their own licenses too, so check those before commercial use.\n\nLicenses checked on each repo today. We haven't tested every feature on every computer, so try before you rely on it.\n\nNo \"comment for the link\". Everything is right here.\n\n#opensource #localai #offline #aitools #privacy #freetools",
+ "publish_after": "2026-12-14T07:37:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
