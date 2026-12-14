@@ -1,0 +1,13 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "Midnight Tip #23: one sentence that makes AI answer like an expert. Save this.\n\nGive it a role before you ask. Instead of \"Check my expenses\", start with:\n\"You are a senior tax accountant reviewing a freelancer's expenses. Flag anything that looks risky and explain why in plain English.\"\n\nMake the role specific: the job, the experience level, and who the answer is for. \"You are an expert\" is too vague; \"a high school chemistry teacher explaining to a 15-year-old\" tells it how deep to go and how to talk.\n\nMake it stick: put the role in your custom instructions, or in a Project's instructions, so every chat in it starts that way.\n\nAnthropic's own prompting guide says setting a role focuses Claude's behavior and tone for your use case, and that even a single sentence makes a difference. Checked Dec 13, 2026 in Anthropic's prompting best practices (system prompts).\n\nIt still isn't a real accountant or doctor: use the role to get sharper answers, then check anything important with a professional.\n\nNo \"comment for the link\". Everything is right here.\n\n#ai #claude #chatgpt #promptengineering #aitips #midnighttip",
+ "publish_after": "2026-12-14T00:00:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
