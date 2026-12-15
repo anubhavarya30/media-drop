@@ -1,0 +1,19 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "slide_01.png",
+  "slide_02.png",
+  "slide_03.png",
+  "slide_04.png",
+  "slide_05.png",
+  "slide_06.png",
+  "slide_07.png",
+  "slide_08.png"
+ ],
+ "caption": "What really happens when you hit send in ChatGPT (or Claude, or Gemini). Save this.\n\n1. Your words become tokens. The model reads small pieces of text, not words. OpenAI's rule of thumb for English: 1 token is about 4 characters, and 100 tokens are about 75 words. The exact count varies by model.\n\n2. Your whole chat goes too. The model doesn't remember your conversation between messages. With every message, the full history (instructions, memory, files and every earlier reply) is sent again along with your new one.\n\n3. It predicts the next token. The answer is generated one token at a time and turned back into text. That's why it appears word by word.\n\n4. The context window is the limit. Everything has to fit in one window: history, files and the new answer. Some models now handle up to 1M tokens, but limits vary by model and plan. In chat apps, older parts may be dropped or summarized when it fills up.\n\n5. Long chats get worse. Anthropic's own docs say that as token count grows, accuracy and recall degrade. They call it context rot. Early instructions get less attention, and old mistakes keep shaping new answers. Long chats also use up your limits faster.\n\nThe fix: when a chat gets long or confused, ask:\n\"Summarize this chat for a fresh start: the goal, decisions made, open questions, and the exact facts I gave you.\"\nThen paste that summary into a new chat.\n\nSources: OpenAI Help Center (\"What are tokens and how to count them\"), Anthropic docs (\"Context windows\"). Checked Dec 15, 2026.\n\nNo \"comment for the link\". Everything is right here.\n\n#ai #chatgpt #claude #howaiworks #aitips #promptengineering",
+ "publish_after": "2026-12-15T07:37:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
