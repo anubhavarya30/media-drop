@@ -1,0 +1,13 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "Midnight Tip #24: stop telling AI what NOT to do. Tell it what to do instead. Save this.\n\n\"Don't use jargon\" tells the AI what to avoid, but not what to aim for. Give it the target:\n\nInstead of: \"Don't use jargon.\"\nTry: \"Write for a smart 12-year-old, in short sentences.\"\n\nInstead of: \"No bullet points.\"\nTry: \"Write it as smooth, flowing paragraphs.\"\n\nInstead of: \"Don't make it too long.\"\nTry: \"Keep it under 120 words.\"\n\nAnthropic's own prompting guide lists this first under controlling the format of responses: tell Claude what to do instead of what not to do. Their example swaps \"Do not use markdown\" for \"Your response should be composed of smoothly flowing prose paragraphs.\" Checked Dec 14, 2026 in Anthropic's prompting best practices.\n\nNo \"comment for the link\". Everything is right here.\n\n#ai #claude #chatgpt #promptengineering #aitips #midnighttip",
+ "publish_after": "2026-12-15T00:00:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
