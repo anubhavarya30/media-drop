@@ -1,0 +1,18 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "slide_01.png",
+  "slide_02.png",
+  "slide_03.png",
+  "slide_04.png",
+  "slide_05.png",
+  "slide_06.png",
+  "slide_07.png"
+ ],
+ "caption": "5 AI settings to check before 2027. About 10 minutes, once a year. Save this.\n\n1. Old shared links (ChatGPT). Anyone with a shared link can view that whole conversation up to when you shared it. Go to Settings > Data controls > Shared links > Manage, and delete the ones you don't need (or delete all). Deleting a chat also deletes its link, but copies people already imported into their own chats can stay.\n\n2. What your AI remembers. In Claude, memory is on by default on Free, Pro and Max: go to Settings > Your Claude > Manage next to Your memory (or Settings > Memory in the older layout), open each topic, edit or delete it, or pause/reset memory. In ChatGPT, review your saved memories in Settings too.\n\n3. Connected apps (ChatGPT). Open Settings > Apps (or Plugins), pick each app, check which account is connected, set permissions (e.g. Always ask) and disconnect the ones you no longer use.\n\n4. Back up your chats (ChatGPT). Settings > Data controls > Export data > Export (Free, Go, Plus and Pro). The export arrives by email and can take up to 7 days; the download link expires after 24 hours. Keep the file safe: it contains your chat history.\n\n5. The training switch. In ChatGPT, turning off \"Improve the model for everyone\" means your new chats won't be used to train models (they still stay in your history). Claude and Gemini have their own switches; we covered all of them in our Dec 10 post.\n\nMenus can look slightly different on mobile and change often. Checked on OpenAI's and Anthropic's help centers today.\n\nNo \"comment for the link\". Everything is right here.\n\n#ai #chatgpt #claude #privacy #aitips #newyear",
+ "publish_after": "2026-12-16T07:37:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
