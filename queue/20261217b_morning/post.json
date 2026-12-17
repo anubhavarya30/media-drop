@@ -1,0 +1,18 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "slide_01.png",
+  "slide_02.png",
+  "slide_03.png",
+  "slide_04.png",
+  "slide_05.png",
+  "slide_06.png",
+  "slide_07.png"
+ ],
+ "caption": "5 AI prompts that save holiday money. Copy, fill in the brackets, paste into ChatGPT, Claude or Gemini.\n\n1. Gifts by budget\n\"Give me gift ideas under $[budget] for my [who], who loves [3 things] and already has [x]. 10 ideas across 3 price ranges. No gift cards.\"\nCaveat: AI suggestions aren't live prices. Check the real price on the store page.\n\n2. Compare in a table\n\"Compare these 3 products in a table: price, key specs, warranty, downsides. Use only what I pasted, and write 'not stated' when something is missing.\"\nCaveat: paste the actual product pages, so it doesn't fill gaps from memory.\n\n3. Read the return policy\n\"Summarize this return policy: deadline, who pays return shipping, restocking fees, and what can't be returned. Quote the exact line for each.\"\nCaveat: policies change, so check the date on the store's page.\n\n4. Spot a fake deal\n\"Here's the listing: [paste]. List the red flags and what I should check before buying. Tell me what you can't verify.\"\nCaveat: a big 'was' price isn't proof of a discount. Check the price history with a price tracker.\n\n5. Split the budget\n\"Split $[total] across my gift list: [names + priority]. Leave 10% for shipping and extras. Make it a simple checklist.\"\nCaveat: it's a plan, not a rule. You decide.\n\nAI can be wrong about prices, stock and deals, so always confirm on the store's own page before you pay.\n\nNo \"comment for the link\". Everything is right here.\n\n#ai #chatgpt #holidayshopping #savemoney #aitips #prompts",
+ "publish_after": "2026-12-17T07:37:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
