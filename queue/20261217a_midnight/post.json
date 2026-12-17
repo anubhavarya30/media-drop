@@ -1,0 +1,13 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "Midnight Tip #26: tell AI WHY, not just what. Save this.\n\nA bare rule works for that one rule. A reason helps it get the rest right too.\n\nLess effective: \"NEVER use ellipses.\"\nMore effective: \"Your response will be read aloud by a text-to-speech engine, so never use ellipses, since the text-to-speech engine will not know how to pronounce them.\"\n\nThat example is straight from Anthropic's prompting guide, which says giving the context or motivation behind your instructions helps Claude understand your goals and give more targeted answers, and that Claude is smart enough to generalize from the explanation. With the reason, a model can also catch related problems you didn't list.\n\nTry it on your next prompt:\nInstead of \"Keep it short.\" \u2192 \"Keep it under 100 words. My boss reads these on her phone between meetings.\"\nInstead of \"No jargon.\" \u2192 \"My readers are first-time investors, so explain any finance term in plain words.\"\n\nChecked Dec 16, 2026 in Anthropic's prompting best practices.\n\nNo \"comment for the link\". Everything is right here.\n\n#ai #claude #chatgpt #promptengineering #aitips #midnighttip",
+ "publish_after": "2026-12-17T00:00:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
