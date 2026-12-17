@@ -1,0 +1,13 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "Turn a messy voice note into a to-do list in 3 steps. Free, using what's already on your phone.\n\n1. Just talk. Open your phone's recorder and dump everything on your mind: errands, work, ideas, any deadlines you know. Messy is fine.\n\n2. Get the transcript.\niPhone: in Voice Memos (iOS 18 or later), tap the recording, open the transcript and copy the text.\nPixel: in the Recorder app, touch and hold the recording, then Share > Transcript.\nOther phones: record the audio and transcribe it for free on a computer with whisper.cpp (from our Dec 14 offline tools post).\n\n3. Paste it into ChatGPT, Claude or Gemini with this prompt:\n\"Turn this voice note into a to-do list grouped by Today / This week / Later. Add any due dates I mentioned. Ask me about anything unclear before you finish.\"\n\nBonus: ask \"Which 3 should I do first, and why? Write each as one short reminder,\" then add just those 3 to your reminders.\n\nHeads up: transcripts can mishear names and numbers, so skim the list before you trust it, and don't paste anything private you'd rather not share with an AI app.\n\nSources: Apple Voice Memos User Guide (View a transcription), Google Pixel Recorder Help.\n\nNo \"comment for the link\". Everything is right here.\n\n#ai #productivity #chatgpt #todolist #aitips #lifehacks",
+ "publish_after": "2026-12-16T19:13:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
