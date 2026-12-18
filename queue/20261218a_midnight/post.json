@@ -1,0 +1,13 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "Midnight Tip #27: make AI show its receipts first. Save this.\n\nWhen you paste a long document (a contract, a lease, a report, a policy), don't just ask your question. Add this:\n\n\"First, find the quotes from the document that are most relevant to my question and list them. Then answer using only those quotes. If there are no relevant quotes, say so.\"\n\nWhy it works: Anthropic's own long-context tips recommend asking Claude to find relevant quotes before answering, and to only answer if it finds them. They say this grounds the response in the document you gave it and reduces the risk of made-up answers.\n\nBonus: the quotes double as a fact-check. You can search the document for each one and see if the answer really follows.\n\nPairs well with an earlier tip: put the long document first and your question last.\n\nChecked Dec 17, 2026 in Anthropic's long context prompting tips.\n\nNo \"comment for the link\". Everything is right here.\n\n#ai #claude #chatgpt #promptengineering #aitips #midnighttip",
+ "publish_after": "2026-12-18T00:00:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
