@@ -1,0 +1,18 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "slide_01.png",
+  "slide_02.png",
+  "slide_03.png",
+  "slide_04.png",
+  "slide_05.png",
+  "slide_06.png",
+  "slide_07.png"
+ ],
+ "caption": "Plan holiday travel with 5 AI prompts. Copy, fill in the brackets, paste into ChatGPT, Claude or Gemini.\n\n1. Pack smarter\n\"Make a packing list for [city], [dates], [number] days, carry-on only. Here's the forecast: [paste it]. Group it by bag and flag what I can buy there.\"\nCaveat: paste the real forecast; AI doesn't know tomorrow's weather unless it searches.\n\n2. Plan with buffer time\n\"Plan [days] in [place] with [who]. Max 2 big things a day, 1 hour of buffer, and an indoor backup for each day.\"\nCaveat: check opening hours, which often change around holidays.\n\n3. Compare options\n\"Compare these flights/trains in a table: total price, times, stops, bag fees. Use only what I pasted and write 'not stated' if something is missing.\"\nCaveat: prices change fast. Confirm on the airline or rail site before you book.\n\n4. Delay plan\n\"My flight might be delayed or cancelled. Write a 3-step plan and the exact questions to ask my airline about rebooking and refunds.\"\nCaveat: your rights depend on the airline and the route. Check the airline's own policy and, for US flights, the Department of Transportation's air travel consumer pages.\n\n5. Track the budget\n\"My trip budget is $[total]. After each expense I paste, show what's left by category and warn me at 80%.\"\nCaveat: it only knows what you paste, so keep it updated.\n\nNo \"comment for the link\". Everything is right here.\n\n#travel #ai #chatgpt #holidaytravel #traveltips #aitips",
+ "publish_after": "2026-12-18T07:37:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
