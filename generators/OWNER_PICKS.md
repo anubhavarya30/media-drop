@@ -1,0 +1,20 @@
+# OWNER PICKS + NOTES (rebuilt Dec 18 2026; the old /home/claude/reelgen copy was lost in a workspace reset)
+READ FIRST. Owner picks beat the plan for their slot. The cloud builder may also queue slots: if a slot is already queued, review it, don't replace it.
+
+## Standing rules
+- No comment-gating; captions say "No 'comment for the link'. Everything is right here."
+- Free tools only; verify every claim the same day; never claim we tested tools; never use real people's photos; don't mention/copy original creators.
+- Voice af_heart (VOICE.txt). Evening reels favour app-card/terminal how-tos (owner note Dec 8).
+- Never /api/v1 Instagram calls; research via ordinary page views in the built-in browser only.
+
+## OUTLIER RESEARCH (owner asked Dec 13): posts beating their creator's own median views
+- Done from it: Fact or Hype "600 views / report a problem" (Dec 14), "what happens when you hit send" explainer (Dec 15), coding-AI robots CaP-X (Dec 15).
+- Pattern: retention/growth tips and "how it really works" explainers outperform plain tool lists.
+
+## Midnight tips used (#15-#27, Dec 3-18): change-this not can-you-suggest; let AI think first; edit don't argue; wrap pasted text (delimiters); 3-5 examples; Google 4-part prompt; go beyond the basics; self-correction chain; give a role; say what to do not what not to do; match prompt style; explain why; quotes first. Dec 18 7:13 PM used the backup "make AI interview you first".
+
+## Run your own AI tools already covered (don't repeat)
+rembg, Docling, Upscayl, Ollama, Jan, whisper.cpp, Piper, Kokoro, LibreTranslate, Immich, Paperless-ngx, Actual Budget, Excalidraw, Motion Canvas, Meetily, Plane, Chatwoot, Kdenlive, n8n, AppFlowy, NocoDB, OpenWhispr, Cap.
+
+## Pending idea (from Dec 18 evening, bumped by the reset): "Use AI to write a hard message in 3 steps" reel — spec in specs/example_editorial_reel.json, ready to queue on a free evening.
+## Backup pool: only backup/evergreen_3q_check left (carousel). Add a reel to backup/ soon.

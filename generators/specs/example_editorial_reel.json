@@ -1,0 +1,19 @@
+{"theme":"editorial","accent":"coral",
+"hook":"Use AI to write the message you've been avoiding.",
+"points":[
+{"kind":"editorial","num":"01","label":"STEP ONE","title":"Dump the","accent_word":"facts","sub":"Saying no, apologizing, setting a boundary. Start with what happened and what you want.",
+ "window":{"name":"prompt","heading":"Copy this","lines":["Help me write a message to [who].","What happened: [facts only].","What I want to happen next: [goal]."]},
+ "say":"Step one. Dump the facts. Tell the AI who it's for, what happened, and what you want to happen next."},
+{"kind":"editorial","num":"02","label":"STEP TWO","title":"Get","accent_word":"3 versions","sub":"Seeing options makes it easier to pick your tone.",
+ "window":{"name":"prompt","heading":"Then ask","lines":["Give me 3 versions:","warm, direct, and very short.","Under 80 words each."]},
+ "say":"Step two. Ask for three versions: warm, direct, and very short."},
+{"kind":"editorial","num":"03","label":"STEP THREE","title":"Check the","accent_word":"tone","sub":"Ask it to flag anything that sounds like blame, sarcasm or over-apologizing.",
+ "window":{"name":"prompt","heading":"Tone check","lines":["Point out any blame or sarcasm,","any line that over-apologizes,","and anything unclear about what I want."]},
+ "say":"Step three. Ask it to flag blame, sarcasm, over-apologizing, or anything unclear."},
+{"kind":"editorial","num":"04","label":"THE RULE","title":"Make it","accent_word":"yours","sub":"Rewrite it in your own words before you send. You know this person. AI doesn't.",
+ "window":{"name":"before you send","heading":"Last check","lines":["Does it sound like me?","Is the ask clear?","Would I be OK if they screenshot it?"]},
+ "say":"The rule: make it yours. Rewrite it in your own words before sending. You know this person, the AI doesn't."}
+],
+"cta":"Send this to someone with a message in drafts",
+"cover_text":"Write the message you've been avoiding",
+"bpm":96,"mood":"chill","seed":1818}

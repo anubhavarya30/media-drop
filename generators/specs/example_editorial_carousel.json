@@ -1,0 +1,4 @@
+{"type":"editorial","hook":"Plan holiday travel","hook_accent":"with 5 prompts.","accent":"sky",
+"slides":[{"label":"Prompt 1","title":"Pack","accent_word":"smarter","sub":"Get a list made for your trip, not a generic one.",
+ "window":{"name":"prompt","eyebrow":"Copy this","heading":"Packing list for my trip","lines":["[city], [dates], [days], carry-on only.","I'll check the forecast: [paste it].","Group by bag. Flag what I can buy there."]},"chips":["Caveat: paste the real forecast"]}],
+"cta":"Save this for later."}
