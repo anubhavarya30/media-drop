@@ -1,0 +1,13 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "Midnight Tip #028: big task? Don't ask for it all at once.\n\nOne giant prompt tends to blur everything together. Split it up instead:\n1. Ask for the outline first.\n2. Then section one. Check it.\n3. Then the next part, building on what you already approved.\n\nOpenAI's own prompting guide says it plainly: if your request has multiple parts, break it into smaller steps for clearer, more focused answers.\nSource: OpenAI Academy, \"Prompting\" (openai.com/academy/prompting)\n\nNo 'comment for the link'. Everything is right here.\n\nFollow for a Midnight Tip every night.\n\n#ai #chatgpt #claude #prompting #promptengineering #aitips #productivity",
+ "publish_after": "2026-12-19T00:00:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
