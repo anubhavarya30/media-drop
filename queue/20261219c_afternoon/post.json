@@ -1,0 +1,17 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "slide_01.png",
+  "slide_02.png",
+  "slide_03.png",
+  "slide_04.png",
+  "slide_05.png",
+  "slide_06.png"
+ ],
+ "caption": "Run your own AI tools: Stirling PDF, an open-source PDF toolkit you host yourself.\n\nWhat it is: a PDF platform that runs as a desktop app, in your browser, or on your own server, so you can edit, sign, redact and convert PDFs without sending them to outside services.\n\nWhat it does: 50+ PDF tools, including merge, split, compress, rotate, OCR for scanned pages, sign, redact and convert, plus no-code pipelines to chain steps. The UI is in 40+ languages.\n\nQuick start from the official README (needs Docker):\ndocker run -p 8080:8080 docker.stirlingpdf.com/stirlingtools/stirling-pdf\nThen open http://localhost:8080\nDesktop and other install options are in the docs.\n\nGood to know: it's open-core. The self-hosted toolkit is free; server and enterprise plans add features like SSO and auditing. Check the LICENSE file for what's covered, and remember self-hosting means you keep it updated.\n\nSources: github.com/Stirling-Tools/Stirling-PDF, docs.stirlingpdf.com\n\nNo 'comment for the link'. Everything is right here.\n\nSave this for later. Follow for more tools you can run yourself.\n\n#opensource #selfhosted #pdf #privacy #productivity #ai #techtips",
+ "publish_after": "2026-12-19T13:23:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}

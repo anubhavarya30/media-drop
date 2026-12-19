@@ -17,7 +17,7 @@ READ FIRST. Owner picks beat the plan for their slot. The cloud builder may also
 ## Morning how-tos: Dec 18 holiday travel prompts; Dec 19 holiday dinner backwards (USDA/CDC turkey safety)
 
 ## Run your own AI tools already covered (don't repeat)
-rembg, Docling, Upscayl, Ollama, Jan, whisper.cpp, Piper, Kokoro, LibreTranslate, Immich, Paperless-ngx, Actual Budget, Excalidraw, Motion Canvas, Meetily, Plane, Chatwoot, Kdenlive, n8n, AppFlowy, NocoDB, OpenWhispr, Cap.
+rembg, Docling, Upscayl, Ollama, Jan, whisper.cpp, Piper, Kokoro, LibreTranslate, Immich, Paperless-ngx, Actual Budget, Excalidraw, Motion Canvas, Meetily, Plane, Chatwoot, Kdenlive, n8n, AppFlowy, NocoDB, OpenWhispr, Cap, Stirling PDF (Dec 19).
 
 ## Pending idea (from Dec 18 evening, bumped by the reset): "Use AI to write a hard message in 3 steps" reel — spec in specs/example_editorial_reel.json, ready to queue on a free evening.
 ## Backup pool: only backup/evergreen_3q_check left (carousel). Add a reel to backup/ soon.
