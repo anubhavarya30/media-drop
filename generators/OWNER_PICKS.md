@@ -16,6 +16,8 @@ READ FIRST. Owner picks beat the plan for their slot. The cloud builder may also
 
 ## Morning how-tos: Dec 18 holiday travel prompts; Dec 19 holiday dinner backwards (USDA/CDC turkey safety)
 
+## Owner pick Dec 19 17:55: reel DhH59AkTaq2 (Anthropic Rattle) -> our own explainer reel for Dec 19 7:13 PM, verified on github.com/anthropics/rattle README
+
 ## Run your own AI tools already covered (don't repeat)
 rembg, Docling, Upscayl, Ollama, Jan, whisper.cpp, Piper, Kokoro, LibreTranslate, Immich, Paperless-ngx, Actual Budget, Excalidraw, Motion Canvas, Meetily, Plane, Chatwoot, Kdenlive, n8n, AppFlowy, NocoDB, OpenWhispr, Cap, Stirling PDF (Dec 19).
 

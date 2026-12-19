@@ -1,0 +1,13 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "Anthropic just put a new programming language on GitHub. It's called Rattle. Here's what it actually is.\n\nWhat it is: a Rust-like, dependently typed language, published December 17, 2026 as a research preview under Apache 2.0.\n\nHow it works: functions carry \"requires\" and \"ensures\" contracts. The compiler turns them into proofs, and a verified backend carries those proofs down to the x86 Linux executable.\n\nWhy it matters: the README says formal verification is a critical technology for writing correct, secure software when language models write most code, and that smarter models can help write the proofs.\n\nReality check, from the README itself:\n- Research preview, not maintained, not accepting contributions\n- Not security audited, has known holes, don't use it in production\n- x86-64 Linux only\n- Building the compiler takes 4 to 6 hours and 32 GiB of memory\n\nSource: github.com/anthropics/rattle (README, Initial release commit, Dec 17, 2026)\n\nNo 'comment for the link'. Everything is right here.\n\nFollow for AI news, checked at the source.\n\n#ai #anthropic #claude #rust #programming #opensource #coding #technews",
+ "publish_after": "2026-12-19T19:13:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
