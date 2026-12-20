@@ -18,6 +18,8 @@ READ FIRST. Owner picks beat the plan for their slot. The cloud builder may also
 
 ## Owner pick Dec 19 17:55: reel DhH59AkTaq2 (Anthropic Rattle) -> our own explainer reel for Dec 19 7:13 PM, verified on github.com/anthropics/rattle README
 
+## Owner pick Dec 19 18:03: reel DhEkQjXOGh5 (creator growth tips) -> our own "3 numbers Instagram ranks" reel, QUEUED for Dec 20 7:13 PM (queue/20261220d_evening). Dec 20 evening wake: review only.
+
 ## Run your own AI tools already covered (don't repeat)
 rembg, Docling, Upscayl, Ollama, Jan, whisper.cpp, Piper, Kokoro, LibreTranslate, Immich, Paperless-ngx, Actual Budget, Excalidraw, Motion Canvas, Meetily, Plane, Chatwoot, Kdenlive, n8n, AppFlowy, NocoDB, OpenWhispr, Cap, Stirling PDF (Dec 19).
 
