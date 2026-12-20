@@ -15,7 +15,7 @@ READ FIRST. Owner picks beat the plan for their slot. The cloud builder may also
 - #28 split big tasks into smaller steps (OpenAI Academy Prompting) — Dec 19
 - #29 provide reference text (OpenAI guide) — Dec 20
 
-## Morning how-tos: Dec 18 holiday travel prompts; Dec 19 holiday dinner backwards (USDA/CDC turkey safety)
+## Morning how-tos: Dec 18 holiday travel prompts; Dec 19 holiday dinner backwards (USDA/CDC turkey safety); Dec 20 check holiday deals before paying (FTC)
 
 ## Owner pick Dec 19 17:55: reel DhH59AkTaq2 (Anthropic Rattle) -> our own explainer reel for Dec 19 7:13 PM, verified on github.com/anthropics/rattle README
 
