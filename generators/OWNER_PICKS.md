@@ -13,6 +13,7 @@ READ FIRST. Owner picks beat the plan for their slot. The cloud builder may also
 
 ## Midnight tips used (#15-#27, Dec 3-18): change-this not can-you-suggest; let AI think first; edit don't argue; wrap pasted text (delimiters); 3-5 examples; Google 4-part prompt; go beyond the basics; self-correction chain; give a role; say what to do not what not to do; match prompt style; explain why; quotes first. Dec 18 7:13 PM used the backup "make AI interview you first".
 - #28 split big tasks into smaller steps (OpenAI Academy Prompting) — Dec 19
+- #29 provide reference text (OpenAI guide) — Dec 20
 
 ## Morning how-tos: Dec 18 holiday travel prompts; Dec 19 holiday dinner backwards (USDA/CDC turkey safety)
 

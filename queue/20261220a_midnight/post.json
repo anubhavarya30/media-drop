@@ -1,0 +1,13 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "Midnight Tip #029: give AI the source, not just the question.\n\nAI can confidently make up answers, especially on niche topics. Cut that down:\n1. Paste the source in: the article, your notes, the policy.\n2. Tell it: answer only using this text.\n3. Add: if the answer isn't in the text, say you couldn't find it.\n\nThis is a strategy in OpenAI's own prompt engineering guide, \"Provide reference text\". It says giving the model trusted text can help it answer with fewer fabrications. It won't make AI perfect, so still check anything important.\nSource: OpenAI prompt engineering guide (platform.openai.com/docs/guides/prompt-engineering)\n\nNo 'comment for the link'. Everything is right here.\n\nFollow for a Midnight Tip every night.\n\n#ai #chatgpt #claude #prompting #promptengineering #aitips #productivity",
+ "publish_after": "2026-12-20T00:00:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
