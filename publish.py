@@ -110,7 +110,7 @@ def _github_raw(path):
     return f"https://raw.githubusercontent.com/{repo}/{sha}/{rel.as_posix()}"
 
 
-HOSTS = [_freeimage, _tmpfiles, _catbox, _litterbox, _uguu, _github_raw]
+HOSTS = [_github_raw, _tmpfiles, _catbox, _litterbox, _freeimage, _uguu]  # Dec 20: raw first; the free hosts hang or fail and runs got killed mid-upload
 if os.environ.get("FORCE_HOST"):  # testing: e.g. FORCE_HOST=_github_raw
     HOSTS = [h for h in HOSTS if h.__name__ == os.environ["FORCE_HOST"]]
 MAGIC = {".jpg": b"\xff\xd8\xff", ".jpeg": b"\xff\xd8\xff", ".mp4": None, ".mov": None}
