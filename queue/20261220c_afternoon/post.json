@@ -1,0 +1,17 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "slide_01.png",
+  "slide_02.png",
+  "slide_03.png",
+  "slide_04.png",
+  "slide_05.png",
+  "slide_06.png"
+ ],
+ "caption": "This week in AI (Dec 14-20, 2026): 4 releases worth knowing about.\n\n1. Dec 16, Google: Gemini Live 1 and Gemini Live Duplex 1. Duplex 1 is Google's first full-duplex model: it can see, listen and talk at the same time. Both can be tried in Google AI Studio, and Live 1 is rolling out in Gemini Live on mobile.\nSource: blog.google, \"Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1\"\n\n2. Dec 17, Anthropic: live translation in beta in the Claude app on iPhone and Android, for Pro, Max and Ultra. Two people share one phone and Claude speaks each translation. Also new: quick write, voice dictation from the Claude desktop app into almost any app.\nSource: Claude's announcement, Dec 17\n\n3. Dec 17, Mistral: Mistral 5 Nano and Mistral 5 Flash in public preview, on the Mistral API and as open weights on Hugging Face, built with NVIDIA. They use Mistral's own open-weight license, so check the terms.\nSource: docs.mistral.ai release notes, Dec 17\n\n4. Dec 17, Anthropic: Rattle, a Rust-like language where code carries machine-checked proofs. Research preview under Apache 2.0, not maintained and not for production.\nSource: github.com/anthropics/rattle\n\nNo 'comment for the link'. Everything is right here.\n\nSave this for later. Follow for AI news, checked at the source.\n\n#ai #ainews #gemini #claude #mistral #anthropic #technews #opensource",
+ "publish_after": "2026-12-20T13:23:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}

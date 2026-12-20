@@ -26,3 +26,4 @@ rembg, Docling, Upscayl, Ollama, Jan, whisper.cpp, Piper, Kokoro, LibreTranslate
 
 ## Pending idea (from Dec 18 evening, bumped by the reset): "Use AI to write a hard message in 3 steps" reel — spec in specs/example_editorial_reel.json, ready to queue on a free evening.
 ## Backup pool: only backup/evergreen_3q_check left (carousel). Add a reel to backup/ soon.
+- Weekly AI news Dec 20: Gemini Live Duplex 1, Claude live translation, Mistral 5 Nano/Flash, Rattle
