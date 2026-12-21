@@ -1,0 +1,13 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "Midnight Tip #030: tell AI exactly how long you want it.\n\nVague: \"keep it fairly short, a few sentences only.\"\nClear: \"Use a 3 to 5 sentence paragraph.\"\nAlso works: \"in 3 bullet points\" or \"in 2 paragraphs\".\n\nOpenAI's prompt engineering guide uses this exact before-and-after, and notes you can set length by words, sentences, paragraphs or bullet points. It also says asking for a specific number of words doesn't work with high precision, so sentences and bullets are the safer unit.\nSource: OpenAI Help Center, \"Best practices for prompt engineering with the OpenAI API\"; OpenAI prompt engineering guide, \"Specify the desired length of the output\"\n\nNo 'comment for the link'. Everything is right here.\n\nFollow for a Midnight Tip every night.\n\n#ai #chatgpt #claude #prompting #promptengineering #aitips #productivity",
+ "publish_after": "2026-12-21T00:00:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
