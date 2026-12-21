@@ -28,3 +28,8 @@ rembg, Docling, Upscayl, Ollama, Jan, whisper.cpp, Piper, Kokoro, LibreTranslate
 ## Pending idea (from Dec 18 evening, bumped by the reset): "Use AI to write a hard message in 3 steps" reel — spec in specs/example_editorial_reel.json, ready to queue on a free evening.
 ## Backup pool: only backup/evergreen_3q_check left (carousel). Add a reel to backup/ soon.
 - Weekly AI news Dec 20: Gemini Live Duplex 1, Claude live translation, Mistral 5 Nano/Flash, Rattle
+
+## Owner picks Dec 21
+- DhLcOnXgAk5 (free repo -> side business reel format) -> our OCRmyPDF "archive cleanup" reel, Dec 21 7:13 PM. Series idea: more "free repo, small business" reels with no income promises.
+- DhBEbsItoAn (Dec 20, list of open-source video repos for AI agents) -> viewable now; build our own list carousel for Dec 22 1:23 PM (no unverified star counts).
+- Note: built-in browser @baddierender human-check is cleared as of Dec 21 13:36 CT.
