@@ -1,0 +1,17 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "slide_01.png",
+  "slide_02.png",
+  "slide_03.png",
+  "slide_04.png",
+  "slide_05.png",
+  "slide_06.png"
+ ],
+ "caption": "AirDrop between iPhone and Android? Meet LocalSend, a free, open-source app you run yourself.\n\nWhat it is: an app that sends files and messages to nearby devices over your local network. No internet connection and no third-party servers needed, and transfers use HTTPS encryption. Licensed Apache 2.0.\n\nWorks on: iPhone/iPad (iOS 13+), Android (7.0+), Windows 10+, macOS 11+, Linux and Fire OS. Both devices need to be on the same network. Handy for holiday photos when the family is split between iPhone and Android.\n\nInstall: the README recommends an app store or package manager, since the app doesn't auto-update.\nMac: brew install --cask localsend\nWindows: winget install LocalSend.LocalSend\nLinux: Flathub, Snap, AUR, DEB or AppImage\nPhones: App Store, Play Store or F-Droid\n\nDevices not showing up? The official setup notes say to allow port 53317 (TCP and UDP) in your firewall and to turn off AP isolation on your router, which guest networks especially may have on.\n\nSource: github.com/localsend/localsend (README), localsend.org\n\nNo 'comment for the link'. Everything is right here.\n\nSave this for later. Follow for more tools you can run yourself.\n\n#opensource #localsend #airdrop #android #iphone #techtips #privacy",
+ "publish_after": "2026-12-21T13:23:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
