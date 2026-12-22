@@ -15,6 +15,7 @@ READ FIRST. Owner picks beat the plan for their slot. The cloud builder may also
 - #28 split big tasks into smaller steps (OpenAI Academy Prompting) — Dec 19
 - #29 provide reference text (OpenAI guide) — Dec 20
 - #30 specify the desired length (OpenAI guide) — Dec 21
+- #31 give context: audience, purpose, success (Anthropic be clear and direct) — Dec 22
 
 ## Morning how-tos: Dec 18 holiday travel prompts; Dec 19 holiday dinner backwards (USDA/CDC turkey safety); Dec 20 check holiday deals before paying (FTC); Dec 21 family code word vs AI voice-clone scams (FTC/FBI)
 

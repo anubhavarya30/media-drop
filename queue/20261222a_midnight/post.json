@@ -1,0 +1,13 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "Midnight Tip #031: tell AI who it's for and what it's for.\n\nAI can't guess the context in your head. Add it:\n1. The audience: \"for my boss\", \"for a 10-year-old\", \"for new customers\".\n2. What it's for: a slide, an email, a decision you need to make.\n3. What a great result looks like: \"success = she can approve it in 2 minutes\".\n\nAnthropic's own prompting docs list exactly this kind of context: what the results will be used for, who the audience is, and what successful completion looks like. Their \"golden rule\": show your prompt to a colleague with little context on the task. If they'd be confused, the AI probably will be too.\nSource: Anthropic docs, \"Be clear, direct, and detailed\" (docs.claude.com)\n\nNo 'comment for the link'. Everything is right here.\n\nFollow for a Midnight Tip every night.\n\n#ai #claude #chatgpt #prompting #promptengineering #aitips #productivity",
+ "publish_after": "2026-12-22T00:00:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
