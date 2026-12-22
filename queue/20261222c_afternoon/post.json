@@ -1,0 +1,19 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "slide_01.png",
+  "slide_02.png",
+  "slide_03.png",
+  "slide_04.png",
+  "slide_05.png",
+  "slide_06.png",
+  "slide_07.png",
+  "slide_08.png"
+ ],
+ "caption": "AI research prompt: Prompt Tool #7, the Research Brief. It makes AI split what it knows from what it guesses.\n\nCopy and paste:\n\nYou are a careful research assistant. Write a short brief that answers my question below.\nQuestion: {{your question}}\nSources I trust: {{paste the text or name them}}\nReader: {{who it's for}}\nRules: Split the answer into facts, estimates and opinions. Name a source for every fact. If you don't know something, say \"I don't know\" instead of guessing.\nOutput: a 3 sentence answer, then Facts, Estimates and Opinions with sources, then a confidence label (high, medium or low) and what would change your answer.\n\nWhy it works: Anthropic's own guide to reducing hallucinations says to explicitly give the model permission to admit uncertainty, and to have it cite a source for each claim. The same guide says these steps reduce made-up answers but don't remove them, so still check anything important.\n\nNo 'comment for the link'. Everything is right here.\n\nSend this to the friend who trusts every AI answer.\n\n#promptengineering #aiprompts #chatgptprompts #airesearch #claudeai",
+ "publish_after": "2026-12-22T13:23:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
