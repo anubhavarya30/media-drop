@@ -17,7 +17,7 @@ READ FIRST. Owner picks beat the plan for their slot. The cloud builder may also
 - #30 specify the desired length (OpenAI guide) — Dec 21
 - #31 give context: audience, purpose, success (Anthropic be clear and direct) — Dec 22
 
-## Morning how-tos: Dec 18 holiday travel prompts; Dec 19 holiday dinner backwards (USDA/CDC turkey safety); Dec 20 check holiday deals before paying (FTC); Dec 21 family code word vs AI voice-clone scams (FTC/FBI)
+## Morning how-tos: Dec 18 holiday travel prompts; Dec 19 holiday dinner backwards (USDA/CDC turkey safety); Dec 20 check holiday deals before paying (FTC); Dec 21 family code word vs AI voice-clone scams (FTC/FBI); Dec 22 free up phone storage before holidays (Apple/Google help)
 
 ## Owner pick Dec 19 17:55: reel DhH59AkTaq2 (Anthropic Rattle) -> our own explainer reel for Dec 19 7:13 PM, verified on github.com/anthropics/rattle README
 
