@@ -41,3 +41,14 @@ rembg, Docling, Upscayl, Ollama, Jan, whisper.cpp, Piper, Kokoro, LibreTranslate
 - From now on: NEVER open owner-pick links (or any Instagram page) in the built-in browser or Chrome while signed in to any of the owner's accounts. Ask the owner for screenshots/caption text instead, or work from what he pastes.
 - Never touch @baddierender: no browsing, comments, likes, follows or DMs. Only the owner can appeal ("disagree with decision") in Settings > Profile status.
 - @thetop1percent.ai posts only through the Graph API (publish.py); keep it that way.
+
+## CONTENT SAFETY RULE (Dec 22) — read before every build
+- NO web addresses of any kind in captions, slides, covers or reels: no github.com/..., no domains (x.com, jan.ai, ftc.gov), no "link in bio". Name the tool or source in words only ("from the project's GitHub page", "FTC consumer advice").
+- NO install commands, terminal lines, download instructions or package names to type (no pip install, brew, docker run, winget, apt, curl, model download steps). Explain what a tool does and who it is for, not how to download or run it.
+- NO roundups or lists of software/apps/repos to download ("4 free AI tools", "10 GitHub repos"). Prefer prompt tips, how-to habits, explainers and news from official sources.
+- No content about getting around platforms, scraping, bots, automation of social accounts, voice cloning tools, or anything that could read as spam, malware or scams.
+- Keep captions short and plain: one idea, a few lines, 3 to 5 hashtags, sources named in words.
+- Never browse Instagram in a browser signed in to any of the owner's accounts (no opening reel/post links, no scripts). Owner picks come as screenshots or pasted text.
+- If Instagram shows any warning, removal or restriction on any account: stop posting for 48 hours and tell the owner.
+
+- This replaces the old 'Run your own AI' tool-carousel format and the 'free repo, small business' reel idea (both relied on download links/commands). The Dec 22 1:23 owner-pick video-repo list is CANCELLED.
