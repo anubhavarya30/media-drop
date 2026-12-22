@@ -1,0 +1,13 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "This free GitHub tool could be a small side business.\n\nThe tool: OCRmyPDF, free and open source (MPL-2.0). It adds a text layer to scanned PDFs so they can be searched and copy-pasted, runs on your own computer (Linux, Windows, macOS, FreeBSD, or Docker), and supports 100+ languages through Tesseract.\nMac: brew install ocrmypdf\nUbuntu/Debian: apt install ocrmypdf\nThen: ocrmypdf --deskew scan.pdf searchable.pdf\n\nWhat to sell: an archive cleanup. Scan a client's boxes of paper, run every file through OCRmyPDF, and hand back organized, searchable PDFs.\nWho buys it: small offices with years of filing cabinets, like bookkeepers, property managers and contractors. Families with old letters and records too.\nBefore you charge: price per page or per box and check what local scanning services charge, run a free sample first, agree in writing how you store and delete their files, and spot-check the text, because OCR isn't perfect.\n\nThis is an idea, not a promise of income.\n\nSource: github.com/ocrmypdf/OCRmyPDF (README)\n\nNo 'comment for the link'. Everything is right here.\n\nFollow for more free tools you can actually use.\n\n#opensource #github #sidehustle #ocr #pdf #productivity #ai",
+ "publish_after": "2026-12-21T19:13:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
