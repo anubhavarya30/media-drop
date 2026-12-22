@@ -34,3 +34,10 @@ rembg, Docling, Upscayl, Ollama, Jan, whisper.cpp, Piper, Kokoro, LibreTranslate
 - DhLcOnXgAk5 (free repo -> side business reel format) -> our OCRmyPDF "archive cleanup" reel, Dec 21 7:13 PM. Series idea: more "free repo, small business" reels with no income promises.
 - DhBEbsItoAn (Dec 20, list of open-source video repos for AI agents) -> viewable now; build our own list carousel for Dec 22 1:23 PM (no unverified star counts).
 - Note: built-in browser @baddierender human-check is cleared as of Dec 21 13:36 CT.
+
+## RULE (Dec 22): no Instagram browsing on logged-in sessions
+- Dec 22: @baddierender (the account signed in to the built-in browser) got a Community Standards restriction: "You can't send messages", dated Dec 21. No DMs were ever sent from it (inbox empty). Removed content: none. Reach limits: none. A "confirm you're human" check hit it on Dec 20.
+- Likely trigger: automated-looking activity on that login (scripted page loads/page-text reads of owner-pick links). Instagram does not give the exact reason.
+- From now on: NEVER open owner-pick links (or any Instagram page) in the built-in browser or Chrome while signed in to any of the owner's accounts. Ask the owner for screenshots/caption text instead, or work from what he pastes.
+- Never touch @baddierender: no browsing, comments, likes, follows or DMs. Only the owner can appeal ("disagree with decision") in Settings > Profile status.
+- @thetop1percent.ai posts only through the Graph API (publish.py); keep it that way.
