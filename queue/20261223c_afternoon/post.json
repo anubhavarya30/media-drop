@@ -1,0 +1,18 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "slide_01.png",
+  "slide_02.png",
+  "slide_03.png",
+  "slide_04.png",
+  "slide_05.png",
+  "slide_06.png",
+  "slide_07.png"
+ ],
+ "caption": "Year review with AI: stop writing it from memory. Four short prompts turn your messy 2026 notes into a one page review and a 2027 plan.\n\nCopy and paste, one at a time:\n\n1. Here are my notes from 2026: [paste calendar titles, notes, wins]. Don't write anything yet. Just tell me what's missing.\n\n2. Group my notes into 3 lists: wins, lessons, unfinished. Max 5 items in each list. Merge anything that repeats.\n\n3. For each win, quote the line from my notes it came from. Flag any win with no note. Never invent numbers.\n\n4. Now write my 2027 plan: 3 goals, each with a first step, and 1 thing to stop doing. Keep it to one page.\n\nWhy steps beat one giant prompt: OpenAI's own Help Center says \"If your task is complex, break it into smaller, focused prompts for better outcomes.\"\n\nBefore you paste: remove other people's personal details, leave out client or company secrets, and follow your workplace's AI policy.\n\nNo \"comment for the prompts\". Everything is right here. Save it.\n\nSend this to the friend who has to write a year end review this week.\n\n#promptengineering #aiprompts #chatgptprompts #yearinreview #productivity",
+ "publish_after": "2026-12-23T13:23:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
