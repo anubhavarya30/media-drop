@@ -1,0 +1,18 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "slide_01.png",
+  "slide_02.png",
+  "slide_03.png",
+  "slide_04.png",
+  "slide_05.png",
+  "slide_06.png",
+  "slide_07.png"
+ ],
+ "caption": "Sales prompts you can copy before Q1. Fill in the brackets, paste into ChatGPT, Claude or Gemini.\n\n1. Discovery call prep\n\"I sell [product] to [role] at [type of company]. Write 8 open questions about their goals and blockers. No yes or no questions. Order them for a 30 minute call.\"\n\n2. Objection map\n\"List the 6 objections [role] usually raises about [product]. For each: what they really mean, and one question to ask back. Keep it honest. No pressure tactics.\"\n\n3. Follow up politely\n\"Write a 3 line follow up to [name], silent for [days] days. Add one useful thing: [insight or resource]. End with one easy question they can answer fast.\"\n\n4. Call summary\n\"Here are my call notes: [paste]. Sections: their goals, pain points, next steps, owner, date. Write 'unclear' for anything my notes don't say.\"\n\n5. Account brief\n\"Brief me on [company] using only the text I paste below. What they do, recent news, likely priorities this year. Label every guess as a guess.\"\n\nBonus, the one pager\n\"Turn this call summary into a one page proposal: their problem in their words, our fix, timeline, price, next step. Plain language, no hype.\"\n\nTwo rules: read every line before you send it, and don't paste customer data or deal details into AI unless your company allows it.\n\nSend this to the friend who lives in their CRM. Save it for your Monday pipeline review.\n\nNo \"comment for the link\". Everything is right here.\n\n#salestips #b2bsales #aiprompts #chatgptprompts #promptengineering",
+ "publish_after": "2026-12-23T07:39:30-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
