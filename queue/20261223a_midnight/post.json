@@ -1,0 +1,12 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "AI prompt tip, Midnight Tip #032: your prompt is probably too short.\n\nGoogle's own Gemini for Workspace prompting guide says the most successful prompts average around 21 words, while the prompts people first try are usually under nine.\n\nThe fix: add a few of the four parts Google names.\n1. Persona: who the AI should be (\"You're a hiring manager\").\n2. Task: the exact action (\"Write 5 interview questions\").\n3. Context: the background (\"for a junior designer role, remote team\").\n4. Format: the shape of the answer (\"as a numbered list, one line each\").\n\nYou don't need all four every time. Google's guide says using a few will help. Then keep going with follow up prompts, like a conversation.\n\nSource: Google, \"Gemini for Google Workspace Prompting Guide 101\" and Google's Workspace blog on prompt tips.\n\nNo 'comment for the link'. Everything is right here. Save it.\nSend this to the friend who types three words and blames the AI.\n\n#promptengineering #aitips #chatgpttips #geminiai #aiprompts",
+ "publish_after": "2026-12-23T00:11:00-06:00",
+ "story_after": true
+}
