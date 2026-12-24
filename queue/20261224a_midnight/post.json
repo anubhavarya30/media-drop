@@ -1,0 +1,12 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "AI writing tip, Midnight Tip #033: stop describing your tone. Show it.\n\nTelling AI \"be friendly but professional\" is vague. One real sample of your writing is not.\n\nTry this:\n1. Paste one message you actually wrote (an email, a post, a text).\n2. Say: \"Match the tone of this message, not its topic.\"\n3. Then ask for the new draft: \"Now write my reply to the landlord about the repair.\"\n\nPick a sample that sounds like you on a good day, and remove names or private details first.\n\nWant it to stick? Claude has a Styles feature: you can add a writing example, and Claude analyzes it and creates a matching style you can reuse. Claude's help center says your writing samples help Claude understand and match your preferred communication approach.\n\nSource: Claude Help Center, \"Configuring and using styles\".\n\nNo 'comment for the link'. Everything is right here. Save it.\nSend this to the friend whose AI emails sound like a robot.\n\n#promptengineering #aitips #aiwriting #claudeai #chatgpttips",
+ "publish_after": "2026-12-24T00:10:09-06:00",
+ "story_after": true
+}
