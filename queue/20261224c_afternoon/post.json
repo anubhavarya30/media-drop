@@ -1,0 +1,19 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "slide_01.png",
+  "slide_02.png",
+  "slide_03.png",
+  "slide_04.png",
+  "slide_05.png",
+  "slide_06.png",
+  "slide_07.png",
+  "slide_08.png"
+ ],
+ "caption": "Thank you note prompt: Prompt Tool #8. It turns one real memory into a note people actually keep.\n\nCopy and paste:\n\nYou are a warm, plain spoken writer. Write a thank you note from me to the person below.\nWho: {{name and how I know them}}\nWhat: {{the gift or the help}}\nMemory: {{one specific moment we shared}}\nRules: Exactly 4 sentences. Use the memory as the main detail. No cliches. Sound like me.\nOutput: 2 versions, one warm and one light. Then 1 line I can say out loud when I see them.\n\nWhy it works: OpenAI's own prompting best practices say to reduce \"fluffy\" and imprecise descriptions. \"Exactly 4 sentences\" and \"one specific moment\" give AI something precise to work with, so the note sounds like you, not a greeting card.\n\nRead it once before you send it, and change anything that isn't true.\n\nNo 'comment for the link'. Everything is right here.\n\nSend this to the friend who still owes thank you notes.\n\n#promptengineering #aiprompts #chatgptprompts #thankyounotes #aitips",
+ "publish_after": "2026-12-24T13:23:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
