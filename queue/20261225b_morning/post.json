@@ -1,0 +1,18 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "slide_01.png",
+  "slide_02.png",
+  "slide_03.png",
+  "slide_04.png",
+  "slide_05.png",
+  "slide_06.png",
+  "slide_07.png"
+ ],
+ "caption": "Prompt tools to save for 2027: 8 copy and paste prompts, one job each. Fill the [brackets] and paste into ChatGPT, Claude or Gemini.\n\n1. Explain Anything\n\"You are a patient teacher. Explain [topic] to me. My level: [beginner]. Use one everyday analogy, define every term, and end with 3 questions to check I understood.\"\n\n2. Pre Mortem\n\"You are a skeptical advisor. It is 6 months from now and my decision, [decision], failed. List the 7 most likely reasons, label guesses as guesses, and tell me what to check this week.\"\n\n3. Prompt Upgrader\n\"Here is my rough prompt: [paste]. Ask me the 3 questions that would improve it most, then rewrite it as Role, Task, Context, Rules, Output.\"\n\n4. Negotiation Prep (new)\n\"I want [what I want]. They probably want [their view]. If this fails I will [my backup]. List both sides' interests, give me 3 options and one calm opening line.\"\n\n5. 30 Day Skill Plan (new)\n\"Make me a 4 week plan to learn [skill] in [minutes] a day. I'm at [level]. Daily practice, a short test each week, one small project at the end. Output a table.\"\n\n6. Email Tone Fixer (new)\n\"Here is my draft: [paste]. Reader: [who]. Goal: [what I need]. Keep every fact, cut about a third of the words, end with one clear ask. Give me friendly, neutral and firm versions.\"\n\n7. Research Brief\n\"Answer [question] using [sources I trust]. Split facts, estimates and opinions. Name a source for every fact. If you don't know, say so. End with a confidence label.\"\n\n8. Thank You Writer\n\"Write a thank you note to [who] for [what]. Use this memory: [one moment]. Exactly 4 sentences, no cliches. Give me a warm and a light version.\"\n\nOne habit: after the first answer, ask a follow up (\"shorter\", \"more like version 2\"). Check anything important before you use it.\n\nSend this to the friend making 2027 plans.\n\nNo \"comment for the link\". Everything is right here.\n\n#promptengineering #aiprompts #chatgptprompts #productivitytips #newyeargoals",
+ "publish_after": "2026-12-25T07:40:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
