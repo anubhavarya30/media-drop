@@ -58,7 +58,7 @@ def pad_music(seconds, bpm=90, seed=1):
 
 def badge(d, text, accent, y=150):
     f = sans(26, 600)
-    tw = text_w(d, text.upper(), f) + 60
+    tw = text_w(d, text.upper(), f) + 3 * len(text) + 90
     x = W / 2 - tw / 2
     d.rounded_rectangle([x, y, x + tw, y + 56], radius=28, outline=accent, width=2)
     tracked(d, (W / 2, y + 14), text, f, accent, spacing=3, anchor_center=True)
