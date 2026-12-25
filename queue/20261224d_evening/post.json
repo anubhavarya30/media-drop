@@ -1,0 +1,12 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "Thank you note prompt in 20 seconds. One real memory turns a generic note into one they keep.\n\nCopy and paste:\n\nYou are a warm, plain spoken writer. Write a thank you note from me to the person below.\nWho: {{name and how I know them}}\nWhat: {{the gift or the help}}\nMemory: {{one specific moment we shared}}\nRules: Exactly 4 sentences. Use the memory as the main detail. No cliches. Sound like me.\nOutput: 2 versions, one warm and one light. Then 1 line I can say out loud when I see them.\n\nWhy it works: precise rules like \"exactly 4 sentences\" and \"one specific moment\" give AI something real to build on, instead of vague words like nice or heartfelt.\n\nThe example in the reel is invented. Read your note once before you send it and change anything that isn't true.\n\nNo 'comment for the link'. Everything is right here. Save it.\n\nSend this to the friend who still owes thank you notes.\n\n#promptengineering #aiprompts #chatgptprompts #thankyounotes #aitips",
+ "publish_after": "2026-12-24T19:20:43-06:00",
+ "story_after": true
+}
