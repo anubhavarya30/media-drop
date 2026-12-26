@@ -1,0 +1,12 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "AI prompt tip, Midnight Tip #035: using a thinking model? Stop saying \"think step by step.\"\n\nThinking and reasoning models already work through the problem before they answer. Adding \"think step by step\" or \"explain your reasoning\" doesn't help them.\n\nDo this instead:\n1. Keep the ask short and clear.\n2. Say what a good answer looks like: \"Give me 3 options under $500, ranked by cost.\"\n3. Add any hard limits up front.\n\nOld habit for older chat models. New models do the thinking for you, so spend your words on the goal.\n\nOpenAI's own reasoning guide says it plainly: \"Since these models perform reasoning internally,\" step by step prompts are unnecessary. It also says to keep prompts simple and direct and to be very specific about your end goal.\n\nSource: OpenAI, \"Reasoning best practices\" (How to prompt reasoning models effectively).\n\nNo 'comment for the link'. Everything is right here. Save it.\nSend this to the friend who still starts every prompt with \"think step by step.\"\n\n#promptengineering #aitips #chatgpttips #aiprompts #reasoningmodels",
+ "publish_after": "2026-12-26T00:09:59-06:00",
+ "story_after": true
+}
