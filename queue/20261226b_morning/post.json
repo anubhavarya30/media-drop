@@ -1,0 +1,18 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "slide_01.png",
+  "slide_02.png",
+  "slide_03.png",
+  "slide_04.png",
+  "slide_05.png",
+  "slide_06.png",
+  "slide_07.png"
+ ],
+ "caption": "Project manager prompts you can copy for Q1. Fill in the brackets, paste into ChatGPT, Claude or Gemini.\n\n1. Kickoff brief\n\"I'm starting a project: [goal], for [team or client], due [date]. Write a one page kickoff brief: goal, in scope, out of scope, key dates, open questions. Write 'unknown' wherever I haven't told you.\"\n\n2. RACI from notes\n\"Here are my meeting notes: [paste]. Build a RACI table: tasks down the side, people across the top. Mark R, A, C or I. Only one A per task. Flag any task with no owner.\"\n\n3. Risk register\n\"Project: [summary]. List the 8 biggest risks. For each: likelihood, impact, an early warning sign, one way to reduce it, and who should own it. Most serious first.\"\n\n4. Weekly status\n\"Turn these updates into a weekly status: [paste]. Sections: done, next, blocked, decisions needed. Mark it green, amber or red with one sentence why. Under 150 words.\"\n\n5. Scope change\n\"A stakeholder asked for [change]. Our plan: [scope, dates, budget]. Explain what changes in time, cost and risk, what we could drop to fit it, and 3 options with tradeoffs. Neutral tone.\"\n\n6. Retro questions\n\"Write 8 retro questions for [project or sprint]. Mix what went well, what didn't, and what to try next. No blame wording. Start with one easy warm up question.\"\n\nTwo rules: read every line before you share it, and only paste work notes into AI if your company allows it.\n\nSend this to the PM who runs every meeting. Save it for your Monday standup.\n\nNo \"comment for the link\". Everything is right here.\n\n#projectmanagement #projectmanager #aiprompts #chatgptprompts #promptengineering",
+ "publish_after": "2026-12-26T07:39:22-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
