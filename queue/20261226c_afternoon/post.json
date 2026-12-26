@@ -1,0 +1,19 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "slide_01.png",
+  "slide_02.png",
+  "slide_03.png",
+  "slide_04.png",
+  "slide_05.png",
+  "slide_06.png",
+  "slide_07.png",
+  "slide_08.png"
+ ],
+ "caption": "Weekly review prompt: Prompt Tool #9. 15 minutes on Friday, a clear plan for Monday.\n\nCopy and paste:\n\nYou are my calm, honest weekly review coach.\nCalendar: {{this week's calendar}}\nTasks: {{done and still open}}\nGoals: {{my 3 goals this quarter}}\nRules: List what got done. List what slipped, and why. Name one pattern you notice. Pick my 3 priorities for next week, tied to my goals. Name one thing I should drop.\nOutput: One page, short bullets. Ask me 2 questions if anything is unclear. End with Monday's first task.\n\nWhy it works: it follows the weekly review from David Allen's Getting Things Done method: get clear, get current, get creative. The David Allen Company calls the weekly review the \"critical success factor\" for making the method stick.\n\nTip: remove private details (names, addresses, health, money) before you paste your calendar.\n\nNo 'comment for the link'. Everything is right here. Save it for Friday.\n\nSend this to the friend whose Mondays always start in chaos.\n\n#promptengineering #aiprompts #chatgptprompts #weeklyreview #productivity",
+ "publish_after": "2026-12-26T13:23:00-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
