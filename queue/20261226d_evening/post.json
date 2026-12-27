@@ -1,0 +1,12 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "Weekly review prompt: 15 minutes on Friday for a calmer Monday.\n\nCopy this into any AI chat:\n\n\"Act as my weekly review coach.\nContext: my calendar [paste], my task list [paste], my goals [paste].\nRules: list what got done, what slipped and why, and one pattern you notice. Then give me 3 priorities for next week, each tied to a goal, and 1 thing to drop.\nOutput: one page, ask me 2 clarifying questions first, and end with Monday's first task.\"\n\nTip: remove anything private before you paste.\n\nThe idea comes from the GTD Weekly Review by the David Allen Company: get clear, get current, get creative.\n\nNo 'comment for the link'. Everything you need is right here. Save it.\n\nSend this to the friend whose Mondays are chaos.\n\n#promptengineering #aiprompts #chatgptprompts #productivity #weeklyreview",
+ "publish_after": "2026-12-26T19:16:00-06:00",
+ "story_after": true
+}
