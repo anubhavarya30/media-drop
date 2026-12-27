@@ -285,7 +285,22 @@ def publish(item, post):
     ai = wants_ai_label(post)
     if not quota_ok(host, ig, token):
         raise RuntimeError("daily publishing quota nearly used (45 of 50); will retry next run")
-    if kind == "REEL":
+    # Double-post guard: if a run was killed after media_publish but before saving result.json,
+    # the same caption is already live. Record that post instead of publishing it again.
+    mid = None
+    if kind != "STORY" and cap:
+        try:
+            recent = g_get(host, f"{ig}/media", token, fields="id,caption,permalink,timestamp", limit=6).get("data", [])
+            for m in recent:
+                if (m.get("caption") or "").strip() == cap.strip():
+                    mid = m["id"]
+                    log("ALREADY LIVE (earlier run was cut off):", mid, m.get("permalink"))
+                    break
+        except Exception as e:
+            log("duplicate check skipped:", str(e)[:150])
+    if mid:
+        cid = None
+    elif kind == "REEL":
         extra = {"media_type": "REELS", "caption": cap, "share_to_feed": "true"}
         cid = None
         make = lambda e: video_container(host, ig, token, files[0], **e)
@@ -318,7 +333,8 @@ def publish(item, post):
             cid = image_container(host, ig, token, f, media_type="STORIES")
     else:
         raise RuntimeError("unknown type " + kind)
-    mid = g_post(host, f"{ig}/media_publish", token, creation_id=cid)["id"]
+    if not mid:
+        mid = g_post(host, f"{ig}/media_publish", token, creation_id=cid)["id"]
     link = g_get(host, mid, token, fields="permalink").get("permalink", "")
     log("PUBLISHED", kind, mid, link)
     result = {"media_id": mid, "permalink": link, "published_at": dt.datetime.now(dt.timezone.utc).isoformat()}
