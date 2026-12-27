@@ -1,0 +1,12 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "REEL",
+ "files": [
+  "reel.mp4"
+ ],
+ "cover": "cover.png",
+ "caption": "AI prompt tip, Midnight Tip #036: stop repeating yourself to AI.\n\nIf you paste the same rules into every chat (\"keep it short\", \"UK spelling\", \"I'm a teacher\"), save them once instead.\n\nHow it works in Claude:\n1. Instructions for Claude (in Settings) are applied to all of your conversations.\n2. Project instructions only apply to chats inside that project. Use them for one job, like a class, a client or a side project.\n\nWhat to put there: who you are, the terms you use, how you like answers formatted. Keep private details out.\n\nChatGPT has a similar setting called Custom Instructions, plus instructions inside its Projects.\n\nSource: Anthropic's Claude Help Center, \"Use Claude's personalization features\" and \"What are projects?\"\n\nNo 'comment for the link'. Everything is right here. Save it.\nSend this to the friend who types the same prompt intro every single day.\n\n#promptengineering #claudeai #chatgpttips #aitips #aiprompts",
+ "publish_after": "2026-12-27T00:10:00-06:00",
+ "story_after": true
+}
