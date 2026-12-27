@@ -1,0 +1,18 @@
+{
+ "account": "top1",
+ "ig_user_id": "17841480617597069",
+ "type": "CAROUSEL",
+ "files": [
+  "slide_01.png",
+  "slide_02.png",
+  "slide_03.png",
+  "slide_04.png",
+  "slide_05.png",
+  "slide_06.png",
+  "slide_07.png"
+ ],
+ "caption": "Job hunting prompts you can copy today. Fill in the brackets, paste into ChatGPT, Claude or Gemini.\n\n1. Ad Matcher\n\"Job ad: [paste]. My resume: [paste]. List the 8 skills this ad cares about most. For each, quote where my resume proves it, or mark it as a gap. Do not invent experience.\"\n\n2. Bullet Fixer\n\"Rewrite these resume bullets: [paste]. Start each with a strong verb, keep the numbers I gave, under 20 words each. If a bullet has no result, ask me for one. Never guess.\"\n\n3. Cover Letter\n\"Write a 200 word cover letter for [role] at [company] using only facts from my resume: [paste]. Open with why this role, give 2 proofs, end with a clear next step. Plain words, no cliches.\"\n\n4. Mock Interview\n\"Act as the hiring manager for [role]. Ask me one interview question at a time and wait for my answer. Score each answer 1 to 5 for clarity and evidence, then give one fix.\"\n\n5. STAR Builder\n\"Turn this story into a STAR answer I can say in 90 seconds: [paste]. Situation, Task, Action, Result. Keep my real numbers and tell me what is missing.\"\n\n6. Thank You Note\n\"Write a thank you email after my interview with [name] for [role]. Mention [one thing we talked about]. Under 120 words, warm and confident.\"\n\nTwo rules: read every line before you send it, because AI can make things up. And take your home address and phone number out before you paste your resume.\n\nSend this to the friend who's job hunting in January. Save it for your next application.\n\nNo \"comment for the link\". Everything is right here.\n\n#jobsearch #resumetips #aiprompts #chatgptprompts #promptengineering",
+ "publish_after": "2026-12-27T07:39:28-06:00",
+ "story_after": true,
+ "story_file": "story.png"
+}
